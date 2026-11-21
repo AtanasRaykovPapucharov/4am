@@ -16,7 +16,7 @@ export default {
     med: ['First-aid kit with tourniquet', 'Tourniquet in your pocket, not in the bag. Haemostatic dressing, bandages, black marker, antibiotics, 3 months of medication.'],
     civil: ['Civilian look', 'Ordinary jeans and a hooded jacket, broken-in hiking boots. Your phone is cleared of photos with weapons and uniforms.'],
     cash: ['Cash and gold', 'Cash split between several places, some foreign currency and one-gram gold bars for trading.'],
-    village: ['Shelter in the village', 'The house in Gorno Pole, at the edge of a dead-end village, with a well, a wood stove, seeds and hidden stores. Spare keys.'],
+    village: ['Shelter in the village', 'The house in Tirna, at the edge of a dead-end village, with a well, a wood stove, seeds and hidden stores. Spare keys.'],
     people: ['People you can rely on', 'You know the neighbours in the village. You have hiked together. You know who is a doctor and who is a mechanic.']
   },
 
@@ -93,50 +93,50 @@ export default {
   nodes: {
     start: {
       t: 'The Clouds',
-      a: 'Your name is Ivo. You are thirty-eight and live in Sofia, in Mladost, on the seventh floor of a block of flats, with your wife Mila, nine-year-old Dara and five-year-old Niki. Your mother, Grandma Siyka, lives alone in Lyulin, on the other side of the city.',
+      a: 'Your name is Aren. You are thirty-eight and live in Kaldora, in Tarven, on the seventh floor of a block of flats, with your wife Nera, nine-year-old Tali and five-year-old Kai. Your mother, Grandma Oda, lives alone in Ormel, on the other side of the city.',
       b: 'For weeks the news has sounded like a storm forecast. "Red lines." Exercises at the border. Politicians say there is no danger at all, and that is exactly what worries you.',
-      c: 'In the evening Mila puts her phone down and asks quietly: "If something happens... do we even know what we\'re doing?"',
+      c: 'In the evening Nera puts her phone down and asks quietly: "If something happens... do we even know what we\'re doing?"',
       d: 'You don\'t. But you still have a little time.',
       c_: ['Look at what is happening out there']
     },
     signs: {
       t: 'The Signs',
-      a: 'On Sunday you walk to the park. A column of covered trucks rolls down Tsarigradsko Shose. In front of the ministry you pass every day there are sandbags.',
+      a: 'On Sunday you walk to the park. A column of covered trucks rolls down East Boulevard. In front of the ministry you pass every day there are sandbags.',
       b: 'Twenty people queue at the cash machine. The neighbour from the fifth floor says her cousin, who is in the army, has taken his family to the countryside. "But don\'t tell anyone."',
       c: 'Nobody says "war". Everybody is thinking it.',
       c_: ['Sit down together and make a plan']
     },
     prep: {
       t: 'Five Evenings',
-      a: 'Every conflict is preceded by a "threat period", days or weeks when preparations for war can no longer be hidden. You and Mila have five free evenings and limited money.',
+      a: 'Every conflict is preceded by a "threat period", days or weeks when preparations for war can no longer be hidden. You and Nera have five free evenings and limited money.',
       b: 'Choose exactly five things to work on. Each will change your path later.'
     },
     drill: {
       t: 'The Exercise',
-      a: 'On the fifth evening Mila reads something on her phone and says: "Close your eyes. Tomorrow at 13:06 explosions start in the city. Where are you?"',
-      b: 'At the office, twelve kilometres away. Dara is at school, Niki at kindergarten. The network is jammed. You are wearing office shoes. You have no water. You don\'t know which child to get first.',
-      c: 'You are silent for a long time. Then Dara asks from the bedroom door what game you are playing.',
+      a: 'On the fifth evening Nera reads something on her phone and says: "Close your eyes. Tomorrow at 13:06 explosions start in the city. Where are you?"',
+      b: 'At the office, twelve kilometres away. Tali is at school, Kai at kindergarten. The network is jammed. You are wearing office shoes. You have no water. You don\'t know which child to get first.',
+      c: 'You are silent for a long time. Then Tali asks from the bedroom door what game you are playing.',
       c_: ['Play the scenario through together, with the kids, as a game', 'That\'s enough for tonight']
     },
     eve: {
       t: 'The Last Calm Evening',
       a: 'Thursday. On the news the prime minister smiles: "There is no reason whatsoever for panic."',
-      b: 'Dara repeats the code word while brushing her teeth: "Blue Gull". The laminated card with phone numbers is in her little backpack. Grandma Siyka knows: if anything happens, she goes down to the Petrovs\' basement, where you left water and food.',
+      b: 'Tali repeats the code word while brushing her teeth: "Blue Gull". The laminated card with phone numbers is in her little backpack. Grandma Oda knows: if anything happens, she goes down to the Morels\' basement, where you left water and food.',
       c: 'Your mother still isn\'t answering. You\'ll call her tomorrow.',
-      d: 'Mila suggests: "Let\'s take ten days off and go to Gorno Pole. If nothing happens, we just had a holiday."',
+      d: 'Nera suggests: "Let\'s take ten days off and go to Tirna. If nothing happens, we just had a holiday."',
       c_: [['Try to arrange the leave tomorrow', 'Today of all days your boss has an "urgent project"...'], 'We\'ll wait until the weekend']
     },
     end_vacation: {
       t: 'The Holiday That Saved Lives',
-      a: 'On Friday at 14:00 you are on the road. The roads are empty, nobody is fleeing yet. In the evening you light the stove in Gorno Pole while the kids chase the neighbour\'s cat.',
-      b: 'On Saturday, at 4:03 a.m., Mila\'s phone starts buzzing. Explosions in Sofia.',
+      a: 'On Friday at 14:00 you are on the road. The roads are empty, nobody is fleeing yet. In the evening you light the stove in Tirna while the kids chase the neighbour\'s cat.',
+      b: 'On Saturday, at 4:03 a.m., Nera\'s phone starts buzzing. Explosions in Kaldora.',
       c: 'You are fifty kilometres away. You wake up to silence.'
     },
 
     alarm: {
       t: '4:03',
       a: 'You wake to a sound you have never heard: a dull thud that goes through the walls and through your stomach. Then another. The windows rattle. Car alarms scream across the whole neighbourhood.',
-      b: 'Niki is crying. Mila stands in the doorway of the kids\' room, looking at you.',
+      b: 'Kai is crying. Nera stands in the doorway of the kids\' room, looking at you.',
       c: 'The clock says 4:03. War begins exactly when everyone is asleep and the sentries are at their slackest.',
       d: 'The backpacks stand by the front door. Ready.',
       e: 'You have no bags packed. Everything is in the cupboards.',
@@ -151,13 +151,13 @@ export default {
     late: {
       t: 'Late',
       a: 'You have lost almost an hour. The streets to the city exits are already jammed. Someone leans on a horn without stopping.',
-      b: 'Niki falls asleep again in Mila\'s arms. Dara asks if she will go to school tomorrow.',
+      b: 'Kai falls asleep again in Nera\'s arms. Tali asks if she will go to school tomorrow.',
       c_: ['To the stairs']
     },
     stairs: {
       t: 'The Stairwell',
       a: 'The lift works, but you don\'t call it. You go down the stairs crouched, along the wall. On the third floor a door is open.',
-      b: 'Old Mrs Petrova, eighty-two, stands there in her nightgown with her cane. "Ivo, my boy, what\'s happening? My son is in Germany..."',
+      b: 'Old Mrs Helm, eighty-two, stands there in her nightgown with her cane. "Aren, my boy, what\'s happening? My son is abroad..."',
       c: 'There is no room in the car. There is no time either.',
       c_: ['Take her down to the basement with the others, leave her a bottle of water and your radio', 'Tell her to go to the basement and keep going down']
     },
@@ -166,9 +166,9 @@ export default {
       a: 'The underground car park smells of exhaust. The neighbours are fleeing too.',
       b: 'The gauge shows a full tank. Two hundred kilometres without stopping. Blessed be every boring evening refill.',
       c: 'The fuel light comes on at the ramp. A quarter of a tank.',
-      d: 'The network is overloaded, calls don\'t go through. But Grandma Siyka knows the plan: the Petrovs\' basement. You send a single text: "Blue Gull. Leaving for the village."',
+      d: 'The network is overloaded, calls don\'t go through. But Grandma Oda knows the plan: the Morels\' basement. You send a single text: "Blue Gull. Leaving for the village."',
       e: 'You call your mother: "network busy". Again. And again. You don\'t know if she is awake, if she went to the basement, if she is all right at all.',
-      c_: ['Drive to Lyulin for Grandma Siyka', 'To the outskirts by small streets, away from the motorway', 'Ring road and motorway, the fastest way', 'First to the petrol station']
+      c_: ['Drive to Ormel for Grandma Oda', 'To the outskirts by small streets, away from the motorway', 'Ring road and motorway, the fastest way', 'First to the petrol station']
     },
     fuel: {
       t: 'The Petrol Station',
@@ -190,8 +190,8 @@ export default {
       c_: ['To the ring road']
     },
     grandma: {
-      t: 'Lyulin',
-      a: 'Crossing the city takes an hour and a half. Your mother stands on her balcony in her nightgown. "I\'m not going anywhere, Ivo. I was born here, I\'ll die here."',
+      t: 'Ormel',
+      a: 'Crossing the city takes an hour and a half. Your mother stands on her balcony in her nightgown. "I\'m not going anywhere, Aren. I was born here, I\'ll die here."',
       b: 'There is no time to argue. You leave her some water and food, take her down to the neighbours\' basement, give her a note with the village address.',
       c: 'When you set off, the city exits are already blocked.',
       c_: ['Back towards the city exit']
@@ -205,14 +205,14 @@ export default {
 
     outskirts: {
       t: 'The Empty Road',
-      a: 'You drive through holiday cottages and old villages along the Iskar river. The sunrise is pink and absurdly beautiful.',
+      a: 'You drive through holiday cottages and old villages along the Vetra river. The sunrise is pink and absurdly beautiful.',
       b: 'On a bend, in the middle of the empty road, a woman with a small child in her arms waves desperately. No car, no house anywhere near.',
-      c_: [['Stop, you can\'t drive past a child', 'Too convenient a spot, too empty...'], 'You don\'t stop. Mila says nothing, but nods.']
+      c_: [['Stop, you can\'t drive past a child', 'Too convenient a spot, too empty...'], 'You don\'t stop. Nera says nothing, but nods.']
     },
     hitch_ok: {
       t: 'This Time It Was True',
       a: 'The woman is from the next village, her car is in a ditch. You drop her at the bus stop by the first fountain. She cries and thanks you.',
-      b: 'Mila looks at you: "We were lucky it was true." She is right.',
+      b: 'Nera looks at you: "We were lucky it was true." She is right.',
       c_: ['Drive on']
     },
     hitch_bad: {
@@ -231,8 +231,8 @@ export default {
     },
     militia_ok: {
       t: 'Let Through',
-      a: 'They siphon about ten litres with a hose. One of them looks at Niki in the back seat and waves: "Go on."',
-      b: 'Only two bends later does Mila start breathing.',
+      a: 'They siphon about ten litres with a hose. One of them looks at Kai in the back seat and waves: "Go on."',
+      b: 'Only two bends later does Nera start breathing.',
       c_: ['To the official checkpoint']
     },
     militia_flee: {
@@ -244,19 +244,19 @@ export default {
     militia_bad: {
       t: 'Rights',
       a: 'The man with the rifle doesn\'t answer. He hits you with the stock through the window. Then they take whatever they want from the boot.',
-      b: 'You are bleeding from the eyebrow. Mila drives. Nobody speaks.',
+      b: 'You are bleeding from the eyebrow. Nera drives. Nobody speaks.',
       c_: ['Onward']
     },
     checkpoint_approach: {
       t: 'The Barrier',
       a: 'Two kilometres ahead the road is blocked with concrete blocks. Sandbags, an armoured vehicle, soldiers in matching uniforms. A queue of cars.',
       b: 'A driver walking back says through the window: "They\'re taking men from 18 to 60. Mobilization. They take the jeeps for the army."',
-      c: 'Mila grabs your hand.',
-      c_: [['Mila and the kids drive through. You go around on foot through the forest.', 'Unknown terrain, and the forest may be full of patrols.'], 'Go through together. Speak calmly and show your documents.']
+      c: 'Nera grabs your hand.',
+      c_: [['Nera and the kids drive through. You go around on foot through the forest.', 'Unknown terrain, and the forest may be full of patrols.'], 'Go through together. Speak calmly and show your documents.']
     },
     checkpoint: {
       t: 'The Check',
-      a: 'The young sergeant looks into the car. His eyes stop on Niki, then on you.',
+      a: 'The young sergeant looks into the car. His eyes stop on Kai, then on you.',
       b: 'They see ordinary jeans, a jacket, hiking boots. When they ask for your phone, there are only photos from the seaside and birthdays.',
       c: 'You are wearing the olive jacket with epaulettes you use for fishing. The sergeant narrows his eyes. "Phone." In the gallery, a photo from the shooting range with friends.',
       d: '"Documents."',
@@ -264,15 +264,15 @@ export default {
     },
     pass: {
       t: 'The Barrier Lifts',
-      a: 'The sergeant studies the documents for a long time. Then he looks at Dara, who is clutching the laminated card.',
+      a: 'The sergeant studies the documents for a long time. Then he looks at Tali, who is clutching the laminated card.',
       b: '"Drive. And don\'t stop until daylight."',
-      c: 'The barrier lifts. Mila cries without a sound.',
-      c_: ['Onward, to Beli Breg']
+      c: 'The barrier lifts. Nera cries without a sound.',
+      c_: ['Onward, to Ostel']
     },
     split: {
       t: 'Separated',
       a: 'You kiss the kids. "Mum drives to the village. I come through the forest. If anything happens, you know what we do."',
-      b: 'Dara says the code word without being asked. If a stranger comes for them, he must know it.',
+      b: 'Tali says the code word without being asked. If a stranger comes for them, he must know it.',
       c: 'You take a cart track along the river. Half an hour later you hear the barrier let the car through. You want to shout with relief, but you stay quiet.',
       c_: ['Into the forest']
     },
@@ -286,13 +286,13 @@ export default {
 
     siren: {
       t: 'Whistling',
-      a: 'Beli Breg. A square, a petrol station, a new shopping centre with a glass facade. People queue outside the pharmacy.',
+      a: 'Ostel. A square, a petrol station, a new shopping centre with a glass facade. People queue outside the pharmacy.',
       b: 'A siren. Almost at once, a whistling that comes closer.',
       c_: ['Stop, get everyone out, lie down by the kerb away from the buildings', 'Stay in the car and floor it', 'Run under the shopping centre\'s canopy, next to the glass wall']
     },
     siren_ok: {
       t: 'Low to the Ground',
-      a: 'You lie flat against the high kerb on the other side of the street. Hands on heads, mouths open. You cover Niki with your body.',
+      a: 'You lie flat against the high kerb on the other side of the street. Hands on heads, mouths open. You cover Kai with your body.',
       b: 'The blast is about a hundred metres away. The mall\'s glass facade pours down like a waterfall exactly where you would have hidden.',
       c: 'You wait another ten minutes after everything goes quiet. Then you get up.',
       c_: ['Check that everyone is all right']
@@ -305,29 +305,29 @@ export default {
     },
     wound: {
       t: 'Blood',
-      a: 'Mila sits on the tarmac looking at her leg in surprise. Above the knee her jeans are darkening fast. The blood pulses.',
+      a: 'Nera sits on the tarmac looking at her leg in surprise. Above the knee her jeans are darkening fast. The blood pulses.',
       b: 'Most people killed in war die from shells and shrapnel, and from the blood loss that follows.',
       c_: ['Tourniquet high on the thigh, tighten all the way. With the marker, the time on her cheek.', ['Improvise a tourniquet from your belt and a stick', 'The belt slips, your hands are wet.'], 'Pull out the fragment to stop the bleeding']
     },
     wound_ok: {
       t: 'The Golden Hour',
-      a: 'The bleeding stops. You write "06:52" on Mila\'s cheek. Dara hands you the marker without being asked. You don\'t touch the fragment.',
+      a: 'The bleeding stops. You write "06:52" on Nera\'s cheek. Tali hands you the marker without being asked. You don\'t touch the fragment.',
       b: 'There is already an ambulance on the square. The doctor looks at the tourniquet and nods: "Correct. We\'ll patch her up."',
-      c: 'Twenty minutes later Mila is bandaged, pale, but conscious.',
+      c: 'Twenty minutes later Nera is bandaged, pale, but conscious.',
       c_: ['Look for somewhere to spend the night']
     },
     wound_bad: {
       t: 'Too Much Blood',
-      a: 'The blood won\'t stop. Mila loses colour, her lips turn blue. You shout for help.',
+      a: 'The blood won\'t stop. Nera loses colour, her lips turn blue. You shout for help.',
       b: 'A medic runs over, tightens a real tourniquet high at the groin and says angrily: "Never pull out the fragment! It plugs the vessel."',
-      c: 'Mila will live. But she is weak, cold, and you will have to carry her.',
+      c: 'Nera will live. But she is weak, cold, and you will have to carry her.',
       c_: ['Look for somewhere to spend the night']
     },
     shelter_town: {
       t: 'The School Basement',
-      a: 'Under the Beli Breg school there is an old shelter with two exits. A hundred people inside, on rugs, with candles. Someone has brought a battery radio.',
-      b: 'The radio says the bridge over the Iskar near Beli Breg station has been hit. The trains aren\'t running.',
-      c: 'Mila sleeps on your shoulder. Dara counts the candles. The village is forty kilometres away.',
+      a: 'Under the Ostel school there is an old shelter with two exits. A hundred people inside, on rugs, with candles. Someone has brought a battery radio.',
+      b: 'The radio says the bridge over the Vetra near Ostel station has been hit. The trains aren\'t running.',
+      c: 'Nera sleeps on your shoulder. Tali counts the candles. The village is forty kilometres away.',
       c_: ['Sleep until morning and leave in daylight', 'Leave tonight, in the dark, without headlights']
     },
     bridge: {
@@ -342,13 +342,13 @@ export default {
       a: 'You leave the car by the last house of the district, in a stranger\'s yard. You lock it. Silly, you know.',
       b: 'Ahead of you, the forest. Behind you, sirens.',
       c: 'The path is familiar, you walked it a month ago "on a hike", and the kids thought it was a game. They know where the first spring is.',
-      d: 'You have no map. Only a direction: south-east, towards Gorno Pole.',
+      d: 'You have no map. Only a direction: south-east, towards Tirna.',
       c_: ['Set off']
     },
 
     march: {
       t: 'Four Kilometres an Hour',
-      a: 'Gorno Pole is about forty kilometres away as the crow flies. By paths, more.',
+      a: 'Tirna is about forty kilometres away as the crow flies. By paths, more.',
       b: 'You unfold the map and the ruler, mark the springs, the forest and the river. Sunset is at 17:40.',
       c: 'You have no map, only a rough direction and childhood memories. The map below is the one in your head.',
       d: 'With the kids you will make 2 km an hour, if you are lucky.',
@@ -359,13 +359,13 @@ export default {
     night_fall: {
       t: 'The Ankle',
       a: 'In the dark you step between two roots. A crack. Your ankle swells immediately.',
-      b: 'Dara hands you a stick. One injured person slows everyone down, now you know why you walk in daylight.',
+      b: 'Tali hands you a stick. One injured person slows everyone down, now you know why you walk in daylight.',
       c: 'You cut yourself a stick with the knife. Alone and injured in the forest, now you know why you walk in daylight.',
       c_: ['Stop and make camp']
     },
     river: {
       t: 'The Ford',
-      a: 'In the afternoon you reach a tributary of the Iskar. The water is muddy from the rain, waist-deep on an adult. In one place the river is narrow and fast, in another wide and shallow.',
+      a: 'In the afternoon you reach a tributary of the Vetra. The water is muddy from the rain, waist-deep on an adult. In one place the river is narrow and fast, in another wide and shallow.',
       b: 'On the far bank the forest continues towards the village.',
       c_: [['Documents and phones in plastic, rope yourselves together and cross at the wide, shallow spot', 'Icy water, slippery stones.'], 'At the narrow spot, where the way is shortest', 'Walk along the bank looking for a bridge']
     },
@@ -405,8 +405,8 @@ export default {
     camp_ok: {
       t: 'The Invisible Fire',
       a: 'The fire burns in the hole with almost no light. The stream water goes through the filter first, then boils. Instant noodles and packet soup, hot food in ten minutes.',
-      b: 'Niki falls asleep with a spoon in his hand. Dara helps you fill a condom with water, "so we can put it out fast if we hear someone". She laughs for the first time since yesterday.',
-      c: 'You fill a condom with water and leave it by the fire, to put it out fast if you hear someone. You think of Mila and the kids. You hope they made it.',
+      b: 'Kai falls asleep with a spoon in his hand. Tali helps you fill a condom with water, "so we can put it out fast if we hear someone". She laughs for the first time since yesterday.',
+      c: 'You fill a condom with water and leave it by the fire, to put it out fast if you hear someone. You think of Nera and the kids. You hope they made it.',
       d: 'Without foil the cold reaches your bones around three in the morning.',
       c_: ['Morning']
     },
@@ -434,7 +434,7 @@ export default {
     stranger_ok: {
       t: 'The Time on His Cheek',
       a: 'You put a tourniquet high on the thigh, pack the wound and bind it tight. You write the time on his cheek. You wrap him in foil because he is shaking, the blood loss has chilled him.',
-      b: 'He squeezes your hand. "Don\'t cross the meadow below Gorno Pole. The road to the bridge is mined. Go along the upper edge of the forest."',
+      b: 'He squeezes your hand. "Don\'t cross the meadow below Tirna. The road to the bridge is mined. Go along the upper edge of the forest."',
       c: 'An hour later you hear medics\' voices. You leave before they see you.',
       c_: ['Up the slope']
     },
@@ -474,7 +474,7 @@ export default {
     flash: {
       t: 'The Second Sun',
       a: 'Seven in the morning. You come out on the ridge above the plain. And then the sky to the north, where the military base by the city is, turns white. Not bright. White.',
-      b: 'Your shadow is suddenly black and sharp. Niki turns towards the light.',
+      b: 'Your shadow is suddenly black and sharp. Kai turns towards the light.',
       c: 'Your shadow is suddenly black and sharp. Instinct tells you to turn and look.',
       c_: ['"Don\'t look!" Face down, feet towards the light, hands under your body, bag on your head, mouth open', 'Cover your eyes with your hands and look between your fingers', 'Run for the forest without lying down']
     },
@@ -488,7 +488,7 @@ export default {
     flash_bad: {
       t: 'White',
       a: 'The light goes through your fingers, your eyelids, everything. Black spots dance before your eyes. The shock wave knocks you to your knees.',
-      b: 'Mila screams the children\'s names. Niki holds his hands over his eyes and cries that "everything is green".',
+      b: 'Nera screams the children\'s names. Kai holds his hands over his eyes and cries that "everything is green".',
       c: 'Your sight comes back slowly. The wind is blowing from the north, straight at you.',
       c_: ['Wet cloth over your face and away from the wind']
     },
@@ -496,7 +496,7 @@ export default {
       t: 'Out of the Wind',
       a: 'You walk east, perpendicular to the wind, fast, without raising dust. Two hours later birds are singing on a branch. A good sign.',
       b: 'At a spring you strip off your outer clothes and leave them. You wash thoroughly, hands, face, hair, gently, without scratching the skin.',
-      c: 'Mila bathes the kids in the icy water. Niki shrieks, then laughs.',
+      c: 'Nera bathes the kids in the icy water. Kai shrieks, then laughs.',
       d: 'Spare clothes are in vacuum bags in the backpacks. Dry and clean.',
       c_: ['The last kilometres']
     },
@@ -509,7 +509,7 @@ export default {
     },
     minefield: {
       t: 'The Meadow',
-      a: 'Below you lies Gorno Pole. You can see the roof of the house. The way there crosses a meadow, and in the grass, at ankle height, a thin wire glints.',
+      a: 'Below you lies Tirna. You can see the roof of the house. The way there crosses a meadow, and in the grass, at ankle height, a thin wire glints.',
       b: 'The boy in the ferns said: along the upper edge of the forest.',
       c: 'Before the wire there is a half-erased sign. The only readable part: "...MINES".',
       c_: ['Take the upper edge of the forest, as the soldier said', 'Go back exactly in your own footprints and go around', 'Step carefully over the wire and keep going']
@@ -523,47 +523,47 @@ export default {
     mine_bad: {
       t: 'The Ground',
       a: 'The wire was not the only one. The blast throws you sideways. You hear nothing, only ringing.',
-      b: 'Your leg is whole. Almost. Mila drags you to the forest, then to the village, three whole hours.',
+      b: 'Your leg is whole. Almost. Nera drags you to the forest, then to the village, three whole hours.',
       c_: ['To the village']
     },
 
     village: {
-      t: 'Gorno Pole',
-      a: 'Gorno Pole is at the end of the road. Nobody passes through here, no columns, no refugees. The house is the last one, by the forest.',
+      t: 'Tirna',
+      a: 'Tirna is at the end of the road. Nobody passes through here, no columns, no refugees. The house is the last one, by the forest.',
       b: 'The key is under the third stone. The well works. In the cellar there is flour, oil, tins, candles, seeds. The wood stove lights first time. The solar panel charges the radio.',
-      c: 'Mila\'s grandfather\'s house hasn\'t been opened for two years. The roof leaks, the well is choked with leaves. In the pantry, two jars of pickles.',
-      d: 'Mila comes out onto the doorstep with Niki in her arms and Dara behind her. They got here before you. Whole. You have never hugged anyone so hard.',
+      c: 'Nera\'s grandfather\'s house hasn\'t been opened for two years. The roof leaks, the well is choked with leaves. In the pantry, two jars of pickles.',
+      d: 'Nera comes out onto the doorstep with Kai in her arms and Tali behind her. They got here before you. Whole. You have never hugged anyone so hard.',
       c_: ['Set the house in order and hide the stores in several places']
     },
     sick: {
       t: 'The Fever',
-      a: 'On the third day Niki has a fever and diarrhoea. He won\'t eat. He cries quietly, the way sick children cry.',
+      a: 'On the third day Kai has a fever and diarrhoea. He won\'t eat. He cries quietly, the way sick children cry.',
       b: 'You have been drinking straight from the well, which hasn\'t been cleaned for years.',
       c: 'You have the filter from the jug and a few purification tablets.',
       c_: ['Boil every drop, make a salt-and-sugar solution, dig a field latrine far from the well', 'The well is clean, it must be exhaustion']
     },
     sick_ok: {
       t: 'Boiled Water',
-      a: 'Spoon by spoon, all night. A spoonful of sugar and a pinch of salt in a litre of boiled water. Mila washes everyone\'s hands, every time.',
-      b: 'On the fifth day Niki asks for pancakes. Mila laughs and cries at the same time.',
+      a: 'Spoon by spoon, all night. A spoonful of sugar and a pinch of salt in a litre of boiled water. Nera washes everyone\'s hands, every time.',
+      b: 'On the fifth day Kai asks for pancakes. Nera laughs and cries at the same time.',
       c_: ['In the evening there is a village meeting']
     },
     sick_bad: {
       t: 'Dysentery',
-      a: 'By the fifth day Dara is sick too. Then you. For half a week you lie on the floor, too weak to reach the well.',
-      b: 'Vera, the neighbour who is a nurse, saves you with her last antibiotics. "Boil the water," is all she says.',
+      a: 'By the fifth day Tali is sick too. Then you. For half a week you lie on the floor, too weak to reach the well.',
+      b: 'Isa, the neighbour who is a nurse, saves you with her last antibiotics. "Boil the water," is all she says.',
       c_: ['In the evening there is a village meeting']
     },
     neighbors: {
       t: 'The Neighbours',
       a: 'Twenty people gather in the mayor\'s yard, locals and a few families from the city. There is talk of looters in the next village. Someone says the prisoners were released.',
-      b: 'You know almost everyone: old Petko with his hunting rifle, Vera the nurse, Mitko the mechanic.',
+      b: 'You know almost everyone: old Tobin with his hunting rifle, Isa the nurse, Dren the mechanic.',
       c: 'Everyone talks at once. Nobody proposes anything.',
       c_: ['"We need order. I\'ll be in command, listen to me."', ['"We don\'t know who comes into the village. I propose a post at the bridge, two at a time in shifts. I\'ll take the first. Decide who relieves me."', 'People are scared and suspicious of the "city folk".']]
     },
     neighbors_ok: {
       t: 'The Shifts',
-      a: 'A short silence. Then old Petko says: "I\'m with you the first night." Vera writes the shifts on a sheet. Mitko will fix the pump on the school well.',
+      a: 'A short silence. Then old Tobin says: "I\'m with you the first night." Isa writes the shifts on a sheet. Dren will fix the pump on the school well.',
       b: 'You are not in command. You are just the person who started doing something first. Your next proposal will be heard.',
       c_: ['Sunday, the square']
     },
@@ -575,7 +575,7 @@ export default {
     },
     neighbors_bad: {
       t: 'The Commander',
-      a: 'People exchange glances. Someone laughs. "Were you a general in Sofia?"',
+      a: 'People exchange glances. Someone laughs. "Were you a general in Kaldora?"',
       b: 'The meeting falls apart. Everyone goes home and bolts the gate. Nobody guards the bridge that night.',
       c_: ['Sunday, the square']
     },
@@ -584,24 +584,24 @@ export default {
       a: 'On Sunday there is a market on the square, without money. Flour for petrol, eggs for batteries. A man from the next village offers a sack of flour and a box of antibiotics.',
       b: 'Someone has brought a TV. Nobody looks at it.',
       c: 'The trader looks you over too. "What have you got?"',
-      c_: ['Trade the bottle of rakia and two cartons of cigarettes from the cellar', 'Pay with one one-gram gold bar', 'Invite him home "to see what else we have"']
+      c_: ['Trade the bottle of brandy and two cartons of cigarettes from the cellar', 'Pay with one one-gram gold bar', 'Invite him home "to see what else we have"']
     },
     barter_ok: {
       t: 'A Good Deal',
       a: 'The flour and the antibiotics are yours. The trader nods, pleased, and so do you.',
-      b: 'Vera says the antibiotics are worth more than gold. She is right.',
+      b: 'Isa says the antibiotics are worth more than gold. She is right.',
       c_: ['Evening']
     },
     barter_bad: {
       t: 'The Guest',
       a: 'The trader looks around the cellar slowly, like a man memorising. You bargain well. But now he knows where everything is.',
-      b: 'Mila looks at you when he leaves. She says nothing. She doesn\'t need to.',
+      b: 'Nera looks at you when he leaves. She says nothing. She doesn\'t need to.',
       c_: ['Evening']
     },
     looters: {
       t: 'Visitors',
       a: 'Around two in the morning the dogs bark. Three men climb over the fence. One has a shotgun.',
-      b: 'The whistle from the bridge, old Petko has seen the torches. Windows light up in the neighbouring yards, someone calls out names.',
+      b: 'The whistle from the bridge, old Tobin has seen the torches. Windows light up in the neighbouring yards, someone calls out names.',
       c: 'One of them is the trader from the square. He knows where to look.',
       d: '"The food and the petrol, and nobody gets hurt!"',
       c_: [['Grab the axe and go out to defend your home', 'Three against one, one of them armed.'], 'Give them the decoy: the box in the kitchen with some food, money and the wedding ring', 'Give them whatever they ask for. The kids are upstairs.']
@@ -615,19 +615,19 @@ export default {
     looters_give: {
       t: 'Things Are Not Life',
       a: 'You open the cellar for them. They carry out half of it. The man with the shotgun looks at you for a long time, then waves his hand.',
-      b: 'When they leave, Mila comes down the stairs. "None of it is worth as much as you." She is right.',
+      b: 'When they leave, Nera comes down the stairs. "None of it is worth as much as you." She is right.',
       c_: ['The weeks go by']
     },
     looters_fight_ok: {
       t: 'The Village',
-      a: 'It never comes to a fight. The gate opens and old Petko walks into the yard with his shotgun, with five more behind him carrying torches and clubs. The three look at each other and vanish towards the forest.',
+      a: 'It never comes to a fight. The gate opens and old Tobin walks into the yard with his shotgun, with five more behind him carrying torches and clubs. The three look at each other and vanish towards the forest.',
       b: 'The axe didn\'t save you. Not being alone did.',
       c_: ['The weeks go by']
     },
     winter: {
       t: 'The First Snow',
-      a: 'The first snow falls. You chop wood every morning. Months ago Mila printed a vegetable-garden handbook, and now she reads it aloud in the evenings by candlelight.',
-      b: 'Dara learns bandaging from Vera. Niki feeds old Petko\'s hens and has given them names.',
+      a: 'The first snow falls. You chop wood every morning. Months ago Nera printed a vegetable-garden handbook, and now she reads it aloud in the evenings by candlelight.',
+      b: 'Tali learns bandaging from Isa. Kai feeds old Tobin\'s hens and has given them names.',
       c: 'The village has a shared bread oven and shifts at the bridge. Nobody is hungry.',
       d: 'Every house is on its own. At night nobody sleeps soundly.',
       c_: ['Spring']
@@ -635,8 +635,8 @@ export default {
     final: {
       t: 'Sunrise',
       a: 'Spring comes. The radio says the front has stopped far to the north, and then comes the word nobody dared to say: ceasefire.',
-      b: 'One morning a neighbour from the city brings a note: Grandma Siyka left a message at the hospital, in the endocrinology ward. She is alive, with the Petrovs, the basement held.',
-      c: 'You know nothing about Grandma Siyka. You write letters nobody can deliver.'
+      b: 'One morning a neighbour from the city brings a note: Grandma Oda left a message at the hospital, in the endocrinology ward. She is alive, with the Morels, the basement held.',
+      c: 'You know nothing about Grandma Oda. You write letters nobody can deliver.'
     },
     end_bad: {
       t: 'The End of the Road',
@@ -694,51 +694,51 @@ export default {
       t: 'The Green Corridor',
       a: 'A flat with a firing position will soon be a target. A green corridor is announced: buses from the station for women, children and the elderly.',
       b: 'Men are not allowed on.',
-      c: 'Mila knows where to go. She knows the code word. She knows about endocrinology. Dara has a laminated card with all the numbers, and Niki\'s name and your number are written on his arm in marker.',
-      d: 'You have no agreement on where to look for each other. You quickly write your number on Niki\'s arm in ballpoint.',
+      c: 'Nera knows where to go. She knows the code word. She knows about endocrinology. Tali has a laminated card with all the numbers, and Kai\'s name and your number are written on his arm in marker.',
+      d: 'You have no agreement on where to look for each other. You quickly write your number on Kai\'s arm in ballpoint.',
       c_: ['See them off. You walk out, through the forest.']
     },
 
     mobilized: {
       t: 'Mobilized',
       a: '"Out." It isn\'t rude. It is just final.',
-      b: 'Mila takes the wheel. Niki doesn\'t understand why Dad is staying. Dara does.',
-      c: 'Through the window Dara whispers: "Blue Gull. Endocrinology." The deal is, if you lose each other, everyone leaves word at the endocrinology ward of the regional hospital.',
+      b: 'Nera takes the wheel. Kai doesn\'t understand why Dad is staying. Tali does.',
+      c: 'Through the window Tali whispers: "Blue Gull. Endocrinology." The deal is, if you lose each other, everyone leaves word at the endocrinology ward of the regional hospital.',
       d: 'You never agreed where to look for each other. Just "in the village". And if the village falls?',
       e: 'The car disappears round the bend. You hand your phone to the sergeant.',
       c_: ['Three weeks later']
     },
     mob_drill: {
       t: 'Battle Buddy',
-      a: 'Three weeks of training that feel like three days. Your battle buddy is Kamen, twenty-two, from Gabrovo, draws comics.',
+      a: 'Three weeks of training that feel like three days. Your battle buddy is Remo, twenty-two, from Salen, draws comics.',
       b: 'The instructor repeats one thing: "In a crisis you don\'t rise to your expectations. You fall to the level of your training."',
       c: 'Tomorrow you are on the line.',
       c_: ['The position']
     },
     mob_redzone: {
       t: 'Red Zone',
-      a: 'The mortar starts without warning. Ten rounds in ten seconds. Kamen falls in the open, twenty metres from you, screaming. He is holding his thigh.',
+      a: 'The mortar starts without warning. Ten rounds in ten seconds. Remo falls in the open, twenty metres from you, screaming. He is holding his thigh.',
       b: 'They are shooting at you too.',
-      c_: ['Throw yourself towards him to drag him in', ['Take cover and shout: "Kamen! Crawl to me! Put your tourniquet on!"', 'Fire, noise, fear.']]
+      c_: ['Throw yourself towards him to drag him in', ['Take cover and shout: "Remo! Crawl to me! Put your tourniquet on!"', 'Fire, noise, fear.']]
     },
     mob_ok: {
       t: 'Yellow Zone',
-      a: 'Kamen crawls. He reaches the trench. The tourniquet is high on his thigh, he put it on himself. You write the time on his cheek. You pack the wound and bind it with an elastic bandage.',
+      a: 'Remo crawls. He reaches the trench. The tourniquet is high on his thigh, he put it on himself. You write the time on his cheek. You pack the wound and bind it with an elastic bandage.',
       b: 'Second check: a small chest wound, hissing. You don\'t pack it, you seal it with the plastic wrapper of the field dressing and tape.',
       c: 'In the evening he is carried to the green zone. He will live.',
       c_: ['Months later']
     },
     mob_bad: {
       t: 'Two Wounded',
-      a: 'You run. Halfway something slams into your shoulder and you are on the ground next to Kamen. Now there are two of you in the open.',
-      b: 'The medics reach you after the shooting stops. Kamen is alive. So are you, by a thread.',
+      a: 'You run. Halfway something slams into your shoulder and you are on the ground next to Remo. Now there are two of you in the open.',
+      b: 'The medics reach you after the shooting stops. Remo is alive. So are you, by a thread.',
       c_: ['Months later']
     },
     end_mob: {
       t: 'A Letter',
       a: 'The ceasefire comes in March, suddenly, just like the war.',
-      b: 'At the endocrinology ward the nurse knows your name before you introduce yourself. There are three notes from Mila. The last one is from last week: "We are all in Gorno Pole. Dara is taller than me now."',
-      c: 'You search for weeks, in camps, hospitals, town halls. At last you find them in Gorno Pole. Six months without knowing if the other was alive.'
+      b: 'At the endocrinology ward the nurse knows your name before you introduce yourself. There are three notes from Nera. The last one is from last week: "We are all in Tirna. Tali is taller than me now."',
+      c: 'You search for weeks, in camps, hospitals, town halls. At last you find them in Tirna. Six months without knowing if the other was alive.'
     }
   }
 }

@@ -1,10 +1,10 @@
-// Разширение v5: предмети, сезони, случайни събития, Мила, баба Сийка, мобилизация,
+// Разширение v5: предмети, сезони, случайни събития, Нера, баба Ода, мобилизация,
 // часовник, грешки за разбора и корекции на основните сцени.
 // Текстовете са в src/i18n/story/*.extra.js.
 
 const R = (target, bonus, ok, fail) => ({ target, bonus, ok, fail })
 
-// ── Раницата (кг). Лимит за Иво: 15 кг (стр. 88).
+// ── Раницата (кг). Лимит за Арен: 15 кг (стр. 88).
 export const PACK_LIMIT = 15
 export const BAG_KG = 1.5
 export const ITEMS = [
@@ -112,7 +112,7 @@ export const EXTRA_NODES = {
   ev_meat_ok: { ch: 'ev', scene: 'village', text: ['a'], choices: [{ to: N }] },
   ev_meat_bad: { ch: 'ev', scene: 'medic', effects: { hp: -2, sup: -1 }, text: ['a'], choices: [{ to: N }] },
 
-  // ── МИЛА (смяна на гледната точка)
+  // ── НЕРА (смяна на гледната точка)
   mila1: {
     ch: 'mila', scene: 'road', loc: 'checkpoint', text: ['a', 'b', 'c'], tip: 'single',
     choices: [{ to: 'mila2' }, { roll: R(7, ['maps', 'maps', 'drill'], 'mila2', 'mila1_lost') }]
@@ -130,7 +130,7 @@ export const EXTRA_NODES = {
   mila3_alone: { ch: 'mila', scene: 'night', loc: 'village', effects: { calm: -2 }, text: ['a', 'b'], choices: [{ to: 'mila4' }] },
   mila4: { ch: 'mila', scene: 'night', loc: 'village', text: ['a', ['b', 'code'], 'c'], choices: [{ to: 'march' }] },
 
-  // ── БАБА СИЙКА
+  // ── БАБА ОДА
   baba1: {
     ch: 'baba', scene: 'city', loc: 'lyulin', text: ['a', 'b'], tip: 'sameroute',
     choices: [{ to: 'baba_ok' }, { to: 'baba_bad', mistake: 'sameroute' }]
@@ -217,7 +217,7 @@ export function patchNodes (NODES) {
   n.wound.choices[0] = { req: ['med', 'i_tq'], game: 'tq', ok: 'wound_ok', fail: 'wound_bad' }
   n.wound_ok.use = ['i_tq']
   n.wound_bad.add = ['mila_hurt']
-  // преходът: мини-игра с картата, тежка раница, жега, ранена Мила
+  // преходът: мини-игра с картата, тежка раница, жега, ранена Нера
   n.march.choices[0] = { game: 'camp', ok: 'river', fail: 'river', okFx: { calm: 1 }, failFx: { sup: -1, calm: -1 } }
   n.march.choices[1].roll.bonus.push('i_lamp')
   n.march.text.push(['h', 'heavy'], ['s', 's_summer'], ['m', 'mila_hurt'])
@@ -241,9 +241,9 @@ export function patchNodes (NODES) {
   n.sick.text = ['a', 'b', ['c', 'water,i_filter']]
   // пазарът: лаптопът
   n.barter.choices.push({ req: 'i_laptop', to: 'barter_laptop' })
-  // зимата -> баба Сийка (ако има семеен план)
+  // зимата -> баба Ода (ако има семеен план)
   n.winter.choices = [{ req: 'code', to: 'baba1' }, { reqNot: 'code', to: 'final' }]
-  // Мила след раздялата
+  // Нера след раздялата
   n.split.choices[0].to = 'mila1'
   // мобилизация
   n.mob_drill.choices[0].to = 'mob_smoke'

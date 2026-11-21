@@ -1,6 +1,6 @@
 // v5 extension (English). Merged with en.js in src/i18n/index.js.
 export default {
-  chapters: { ev: 'Incident', mila: 'Meanwhile. Mila', baba: 'Meanwhile. Grandma Siyka' },
+  chapters: { ev: 'Incident', mila: 'Meanwhile. Nera', baba: 'Meanwhile. Grandma Oda' },
 
   seasons: { s_spring: 'Spring', s_summer: 'Summer', s_autumn: 'Autumn', s_winter: 'Winter' },
 
@@ -19,7 +19,7 @@ export default {
     i_radio: ['Battery radio', 'News without internet.'],
     i_clothes: ['Spare clothes, vacuum-packed', 'Dry and clean.'],
     i_fishing: ['Fishing kit', 'Line, hooks, float.'],
-    i_spirit: ['Flask of rakia', 'Disinfectant, fire starter, trade.'],
+    i_spirit: ['Flask of brandy', 'Disinfectant, fire starter, trade.'],
     i_sleep: ['Sleeping bag', 'Warm but bulky.'],
     i_stove: ['Gas stove and pot', 'Handy but heavy.'],
     i_cans: ['Tins, 2.5 kg', 'Tasty but heavy.'],
@@ -32,9 +32,9 @@ export default {
     i_water: 'Water in the bag', i_food: 'Food in the bag', i_filter: 'Water filter', i_docs: 'Dry documents',
     i_tq: 'Tourniquet in pocket', i_meds: 'Medicine and dressings', i_foil: 'Foil blanket', i_knife: 'Knife', i_lamp: 'Head torch',
     i_rope: 'Rope', i_white: 'White cloth', i_radio: 'Radio', i_clothes: 'Dry clothes', i_fishing: 'Fishing kit',
-    i_spirit: 'Rakia', i_sleep: 'Sleeping bag', i_axe: 'Hatchet'
+    i_spirit: 'Brandy', i_sleep: 'Sleeping bag', i_axe: 'Hatchet'
   },
-  flags: { heavy: 'Heavy bag', mila_hurt: 'Mila is wounded' },
+  flags: { heavy: 'Heavy bag', mila_hurt: 'Nera is wounded' },
 
   tips: {
     weight: ['How heavy the bag should be', 'If you flee on foot through a danger zone: up to 15 kg for a man and 10-12 kg for a woman. Every item weighs a few hundred grams. An overfilled bag slows and exhausts you, and you end up throwing things away anyway.'],
@@ -87,13 +87,13 @@ export default {
     },
     pack: {
       t: 'The Bag',
-      a: 'Mila tips the shopping out on the living-room floor. Piles of things, each one "might come in handy". You lift the empty backpack: it weighs a kilo and a half on its own.',
+      a: 'Nera tips the shopping out on the living-room floor. Piles of things, each one "might come in handy". You lift the empty backpack: it weighs a kilo and a half on its own.',
       b: 'The book is clear: if you flee on foot through a danger zone, no more than 15 kilos. Pack the bag.'
     },
     march: {
       h: 'The bag cuts into your shoulders. Every extra kilo is felt on every kilometre.',
       s: 'The heat is unbearable. The water runs out faster than you calculated.',
-      m: 'Mila limps. The tourniquet saved her leg, but every step hurts and you walk even slower.',
+      m: 'Nera limps. The tourniquet saved her leg, but every step hurts and you walk even slower.',
       c_: ['Plan on the map where to stop, about three hours before sunset', ['Walk through the night with head torches, the faster the better', 'Darkness, roots, stones, and a light that is seen from far away.']]
     },
     river: { w: 'The water is nearly ice. Your feet go numb on the second step.' },
@@ -104,7 +104,7 @@ export default {
     },
     camp_cold: { e: 'The sleeping bag you dragged all day is now worth every gram.' },
     barter: {
-      c_: ['Trade the bottle of rakia and two cartons of cigarettes from the cellar', 'Pay with one one-gram gold bar', 'Invite him home "to see what else we have"', 'Offer the laptop you carried from Sofia']
+      c_: ['Trade the bottle of brandy and two cartons of cigarettes from the cellar', 'Pay with one one-gram gold bar', 'Invite him home "to see what else we have"', 'Offer the laptop you carried from Kaldora']
     },
     barter_laptop: {
       t: 'The Laptop',
@@ -154,7 +154,7 @@ export default {
       b: 'The food is running out. Fish would be a feast.',
       c_: ['Use the line and hook you carry', ['Try with your hands and a sharpened stick', 'The fish are fast, you are not.'], 'No time, keep going']
     },
-    ev_fishing_ok: { t: 'Trout', a: 'Two trout baked in aluminium foil. Niki says it\'s the tastiest thing in the world.', c_: ['Onward'] },
+    ev_fishing_ok: { t: 'Trout', a: 'Two trout baked in aluminium foil. Kai says it\'s the tastiest thing in the world.', c_: ['Onward'] },
     ev_fishing_bad: { t: 'Wet Sleeves', a: 'An hour in the water, not a single fish. Only wet sleeves and lost time.', c_: ['Onward'] },
     ev_smoke: {
       t: 'The Cigarette',
@@ -175,7 +175,7 @@ export default {
     ev_radio_bad: { t: 'For Nothing', a: 'Two days in the mountains, in the cold. Nobody comes. You return to find someone has broken into your pantry.', c_: ['Onward'] },
     ev_family: {
       t: 'A Knock at the Door',
-      a: 'In the evening a family from Plovdiv is at the door: a man, a woman and a baby. Their car ran out of fuel at the edge of the village.',
+      a: 'In the evening a family from Maresk is at the door: a man, a woman and a baby. Their car ran out of fuel at the edge of the village.',
       b: 'You don\'t have much. But you have a roof and a stove.',
       c_: ['Let them in and agree who does what', 'Close the door']
     },
@@ -183,75 +183,75 @@ export default {
     ev_family_bad: { t: 'The Closed Door', a: 'You will long remember the baby crying outside. They will remember you. The whole village already knows.', c_: ['Onward'] },
     ev_meat: {
       t: 'The Pig',
-      a: 'Old Petko slaughters the pig. You share it between three houses. There has been no power for two weeks, the fridges are cupboards now.',
+      a: 'Old Tobin slaughters the pig. You share it between three houses. There has been no power for two weeks, the fridges are cupboards now.',
       b: 'Forty kilos of meat and no fridge.',
-      c_: ['Salt, dry and smoke it in the attic, the way old Petko does', 'Eat as much as you can, the rest will keep in the cellar']
+      c_: ['Salt, dry and smoke it in the attic, the way old Tobin does', 'Eat as much as you can, the rest will keep in the cellar']
     },
     ev_meat_ok: { t: 'Cured', a: 'Salt, pepper, smoke. The meat hangs in the attic and will last until spring.', c_: ['Onward'] },
-    ev_meat_bad: { t: 'Spoiled', a: 'After five days the meat smells. Niki is sick all night. You throw half of it away.', c_: ['Onward'] },
+    ev_meat_bad: { t: 'Spoiled', a: 'After five days the meat smells. Kai is sick all night. You throw half of it away.', c_: ['Onward'] },
 
     mila1: {
-      t: 'Mila',
-      a: 'You are Mila. The barrier closes behind you and in the mirror you watch Ivo disappear into the forest. There is no time to cry.',
-      b: 'Niki is asleep in the back, and Dara studies the map her father left.',
-      c: 'There are two ways to Gorno Pole: the main road through Beli Breg or the dirt track over the hills.',
-      c_: ['The main road, through Beli Breg', ['The dirt track, by the map', 'Narrow bends, no signs.']]
+      t: 'Nera',
+      a: 'You are Nera. The barrier closes behind you and in the mirror you watch Aren disappear into the forest. There is no time to cry.',
+      b: 'Kai is asleep in the back, and Tali studies the map her father left.',
+      c: 'There are two ways to Tirna: the main road through Ostel or the dirt track over the hills.',
+      c_: ['The main road, through Ostel', ['The dirt track, by the map', 'Narrow bends, no signs.']]
     },
     mila1_lost: { t: 'Wrong Turn', a: 'The track ends in someone\'s meadow. You drive back for an hour and a half, and the fuel is going down.', c_: ['Back on the road'] },
     mila2: {
       t: 'The Car Behind',
-      a: 'Niki needs the toilet. Right now. For half an hour the same grey car has been behind you without overtaking.',
+      a: 'Kai needs the toilet. Right now. For half an hour the same grey car has been behind you without overtaking.',
       b: 'Ahead there is a busy petrol station with people. Closer, an empty lay-by in the forest.',
       c_: ['Drive on to the busy petrol station', 'Stop at the empty lay-by, it\'s quicker']
     },
     mila2_bad: {
       t: 'The Grey Car',
       a: 'The grey car pulls up next to you. Two men. One smiles too much: "On your own, love?"',
-      b: 'Dara leans on the horn and won\'t let go. The men look around, swear and drive off. Your hands shake all the way to the village.',
+      b: 'Tali leans on the horn and won\'t let go. The men look around, swear and drive off. Your hands shake all the way to the village.',
       c_: ['Onward']
     },
     mila3: {
       t: 'Alone',
-      a: 'You reach Gorno Pole at dusk. Silence. Only the dogs bark.',
-      b: 'The house is ready: the key under the stone, water in the well, the stove. Ivo was right about everything.',
+      a: 'You reach Tirna at dusk. Silence. Only the dogs bark.',
+      b: 'The house is ready: the key under the stone, water in the well, the stove. Aren was right about everything.',
       c: 'The house is cold and dusty. The roof drips. You have no idea where to start.',
       d: 'A woman alone with two children. If you go for water, who stays with the kids? If you sleep, who keeps watch?',
-      c_: ['Take the kids to Vera, the neighbour, and suggest you stay together', 'Lock yourselves in. You\'ll manage alone.']
+      c_: ['Take the kids to Isa, the neighbour, and suggest you stay together', 'Lock yourselves in. You\'ll manage alone.']
     },
     mila3_alone: {
       t: 'The Night',
-      a: 'You don\'t sleep. Every sound is someone at the door. At three in the morning Niki runs a fever, and the first-aid kit is in the car, outside, in the dark.',
-      b: 'In the morning you go to Vera. You should have done it yesterday.',
-      c_: ['To Vera']
+      a: 'You don\'t sleep. Every sound is someone at the door. At three in the morning Kai runs a fever, and the first-aid kit is in the car, outside, in the dark.',
+      b: 'In the morning you go to Isa. You should have done it yesterday.',
+      c_: ['To Isa']
     },
     mila4: {
       t: 'The Sign',
-      a: 'Vera has put the kids to sleep on the bench. You sit on the doorstep with a cup of tea, looking at the forest.',
-      b: 'You tie a piece of blue cloth to the gate, "Blue Gull", so Ivo knows you are here.',
+      a: 'Isa has put the kids to sleep on the bench. You sit on the doorstep with a cup of tea, looking at the forest.',
+      b: 'You tie a piece of blue cloth to the gate, "Blue Gull", so Aren knows you are here.',
       c: 'Somewhere out there he is walking. You hope he remembers to walk in daylight.',
-      c_: ['Back to Ivo, in the forest']
+      c_: ['Back to Aren, in the forest']
     },
 
     baba1: {
-      t: 'Lyulin',
-      a: 'You are Grandma Siyka. Day thirty in the Petrovs\' basement. The water has run out. The nearest tap is two kilometres away, by the river.',
-      b: 'Yesterday Mr Petrov didn\'t come back until evening. He always takes the same route, past the garages.',
+      t: 'Ormel',
+      a: 'You are Grandma Oda. Day thirty in the Morels\' basement. The water has run out. The nearest tap is two kilometres away, by the river.',
+      b: 'Yesterday Mr Morel didn\'t come back until evening. He always takes the same route, past the garages.',
       c_: ['Take two small cans and go a different way every day, early in the morning', 'Take the route past the garages, it\'s the shortest']
     },
     baba_ok: { t: 'Different Ways', a: 'You move like a cat: once past the school, once between the blocks, once through the park. Nobody waits for you, because nobody knows which way you\'ll come.', c_: ['Onward'] },
-    baba_bad: { t: 'The Garages', a: 'At the garages three youths are waiting. They take the cans and your cane. You come back without water and with a bruised elbow. Now you know why Petrov was late.', c_: ['Onward'] },
+    baba_bad: { t: 'The Garages', a: 'At the garages three youths are waiting. They take the cans and your cane. You come back without water and with a bruised elbow. Now you know why Morel was late.', c_: ['Onward'] },
     baba2: {
       t: 'The Note',
-      a: 'The hospital is working. In the endocrinology ward the nurse writes your name in a notebook. "Ivo. Mila. Blue Gull."',
-      b: 'A week later a line in Mila\'s handwriting appears in the same notebook. They are alive. In Gorno Pole. You cry in the corridor and the nurse brings you tea.',
+      a: 'The hospital is working. In the endocrinology ward the nurse writes your name in a notebook. "Aren. Nera. Blue Gull."',
+      b: 'A week later a line in Nera\'s handwriting appears in the same notebook. They are alive. In Tirna. You cry in the corridor and the nurse brings you tea.',
       c_: ['Spring']
     },
 
     mob_smoke: {
       t: 'The Watch',
-      a: 'Two in the morning, guard duty in the trench. Cold. Kamen offers you a cigarette. "Just one. Who\'ll see?"',
+      a: 'Two in the morning, guard duty in the trench. Cold. Remo offers you a cigarette. "Just one. Who\'ll see?"',
       b: 'Over there, a mere six hundred metres away, are the others.',
-      c_: ['Refuse, and tell Kamen to put it away', 'Light it, under your helmet']
+      c_: ['Refuse, and tell Remo to put it away', 'Light it, under your helmet']
     },
     mob_smoke_bad: { t: 'The Glow', a: 'A minute later the first mortar round lands twenty metres away. The second, closer. An ember is visible from four hundred metres.', c_: ['Morning'] },
     mob_sniper: {
@@ -263,16 +263,16 @@ export default {
     mob_sniper_bad: { t: 'A Third Shot', a: 'You empty a magazine at the rooftops. The third shot finds your shoulder. The sniper was never where you were shooting.', c_: ['Onward'] },
     mob_building: {
       t: 'The House',
-      a: 'Orders: clear the two-storey house. Kamen is next to you. The corridor, three doors, silence.',
+      a: 'Orders: clear the two-storey house. Remo is next to you. The corridor, three doors, silence.',
       b: 'In the kitchen the fridge is half open. There is a can of cola inside. You haven\'t had a cold drink in a month.',
-      c_: [['You and Kamen go in fast, together, towards the safe corner', 'The room doesn\'t forgive hesitation.'], 'Stand in the doorway and scan the room', 'Reach for the can in the fridge']
+      c_: [['You and Remo go in fast, together, towards the safe corner', 'The room doesn\'t forgive hesitation.'], 'Stand in the doorway and scan the room', 'Reach for the can in the fridge']
     },
-    mob_building_ok: { t: 'Clear', a: 'You go in as one, each to his corner. Empty. The next room. And the next. Kamen nods at you. Two barrels are better than one.', c_: ['Onward'] },
-    mob_building_bad: { t: 'The Frame', a: 'You stand in the door frame half a second too long. The shot from the corner grazes your body armour. Kamen pulls you back.', c_: ['Onward'] },
+    mob_building_ok: { t: 'Clear', a: 'You go in as one, each to his corner. Empty. The next room. And the next. Remo nods at you. Two barrels are better than one.', c_: ['Onward'] },
+    mob_building_bad: { t: 'The Frame', a: 'You stand in the door frame half a second too long. The shot from the corner grazes your body armour. Remo pulls you back.', c_: ['Onward'] },
     mob_trap: { t: 'The Can', a: 'A thin wire tied to the can. You hear the click before you understand. The blast throws you into the corridor. Your ears ring for a week.', c_: ['Onward'] },
     mob_prisoner: {
       t: 'The Prisoner',
-      a: 'A month later an enemy soldier crawls into the trench in front of you. No weapon, a white rag. Wounded in the arm. A boy, Kamen\'s age.',
+      a: 'A month later an enemy soldier crawls into the trench in front of you. No weapon, a white rag. Wounded in the arm. A boy, Remo\'s age.',
       b: 'Someone in the platoon shouts: "Shoot him, they don\'t spare ours!"',
       c_: ['Bandage his arm and hand him over to the commander', 'Let the others "deal with" him']
     }

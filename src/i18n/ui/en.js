@@ -6,13 +6,13 @@ export default {
     menu: 'Menu', lang: 'Language',
     home: 'Cover', homeC: 'Start',
     play: 'Play', playC: 'Dice and choices',
-    map: 'Map', mapC: 'The road from Sofia to Gorno Pole',
+    map: 'Map', mapC: 'The road from Kaldora to Tirna',
     handbook: 'Handbook', handbookC: 'Collected advice',
     plan: 'Your plan', planC: 'Family emergency plan',
     profile: 'Profile', profileC: 'Name, achievements, history',
     quiz: 'Quiz', quizC: 'Test what you learned',
     check: 'Checklist', checkC: 'Go-bag, home, car',
-    note: 'Based on "A Complete Guide to Surviving in Wartime" by Nikolay Kostov (2022, in Bulgarian). This game is not medical or military advice.'
+    note: 'The scenario is a product of the authors\' imagination. This game is not medical or military advice.'
   },
   stats: {
     hp: 'Health', sup: 'Supplies', calm: 'Composure',
@@ -21,10 +21,10 @@ export default {
   home: {
     kicker: 'A survival gamebook',
     title1: 'Four in the', title2: 'morning',
-    lead: 'Nobody declares war. It starts at 4:03, while you sleep. You are Ivo, a father of two in Sofia. You have five evenings to prepare, two dice, a map, and decisions you cannot take back.',
+    lead: 'Nobody declares war. It starts at 4:03, while you sleep. You are Aren, a father of two in Kaldora. You have five evenings to prepare, two dice, a map, and decisions you cannot take back.',
     start: 'Start', cont: 'Continue', newGame: 'New game',
     f1t: 'Dice', f1x: 'Two six-sided dice plus bonuses from your preparation decide the risky moments.',
-    f2t: 'Map', f2x: 'Follow your route from Mladost through Beli Breg and the forest to Gorno Pole.',
+    f2t: 'Map', f2x: 'Follow your route from Tarven through Ostel and the forest to Tirna.',
     f3t: 'Lessons', f3x: '{n} pieces of advice from the book, woven into the story, with page numbers from the original.',
     f4t: 'Your plan', f4x: 'The last page is yours: code word, route, meeting point, contacts.',
     how: 'How to play',
@@ -34,7 +34,7 @@ export default {
     h4: 'Every piece of advice you meet goes into the Handbook. Your route is drawn on the Map.',
     h5: 'At the end, write your own family plan, the real one.',
     stats: '{nodes} scenes, {endings} endings, {tips} lessons',
-    source: 'Advice based on "A Complete Guide to Surviving in Wartime. For Civilians and the Mobilized" by Nikolay Kostov, Sofia, 2022. The story and the villages of Beli Breg and Gorno Pole are fictional. Medical procedures are for orientation only and do not replace training or a doctor.'
+    source: 'Advice based on "A Complete Guide to Surviving in Wartime. For Civilians and the Mobilized" by Nikolay Kostov, Sofia, 2022. The story, the characters and the places are fictional. Medical procedures are for orientation only and do not replace training or a doctor.'
   },
   game: {
     picked: 'Chosen: {n} / {max}',
@@ -48,7 +48,7 @@ export default {
     mapBtn: 'Map',
     good: 'Good ending', mixed: 'Bitter ending', bad: 'Bad ending',
     tips: 'Lessons: {n} / {total}', endings: 'Endings found: {n} / {total}', rolls: 'Rolls: {n}',
-    nowYou: 'Now it\'s your turn. Like Ivo, make a real plan for your own family.',
+    nowYou: 'Now it\'s your turn. Like Aren, make a real plan for your own family.',
     toPlan: 'Your plan', toHandbook: 'Handbook', restart: 'Start over'
   },
   dice: {
@@ -63,18 +63,19 @@ export default {
     toGame: 'Back to the game', toPlan: 'Your plan'
   },
   map: {
-    kicker: 'Map', title: 'From Mladost to Gorno Pole',
-    intro: 'A schematic map of the route. The red line is where you have been, the circle is where you are now, the star is the village. Beli Breg and Gorno Pole are fictional places.',
+    kicker: 'Map', title: 'From Tarven to Tirna',
+    intro: 'A schematic map of the route. The red line is where you have been, the circle is where you are now, the star is the village. All places on the map are fictional.',
     where: 'You are at: {place}', visited: 'Places on your route', none: 'You haven\'t set off yet.',
-    aria: 'Map of the route from Sofia to Gorno Pole',
-    sofia: 'Sofia', lyulin: 'Lyulin', mladost: 'Mladost', vitosha: 'Vitosha', plana: 'Plana', iskar: 'Iskar',
-    town: 'Beli Breg', village: 'Gorno Pole', base: 'Military base', front: 'Front line', highway: 'Motorway',
+    aria: 'Map of the route from Kaldora to Tirna',
+    sofia: 'Kaldora', lyulin: 'Ormel', mladost: 'Tarven', vitosha: 'Korash', plana: 'Lir', iskar: 'Vetra',
+    town: 'Ostel', village: 'Tirna', base: 'Military base', front: 'Front line', highway: 'Motorway',
+    lake: 'Lake Sorel', v1: 'Viren', v2: 'Kalos', v3: 'Dorn', rail: 'railway', lgHighway: 'Motorway', lgRoad: 'Main road', lgRail: 'Railway', lgRoute: 'Your route', lgPlan: 'Planned route', lgBridge: 'Destroyed bridge',
     km: 'km', north: 'N', east: 'E', south: 'S', west: 'W',
     planned: 'Planned route: about {km} km. At {s} km/h that is about {h} hours of walking, not counting rests.'
   },
   plan: {
     kicker: 'Your page', title: 'Family emergency plan',
-    intro: 'Ivo had five evenings. You have this one. Fill in the plan with your family, copy it, print it, laminate the card with phone numbers and put it in the go-bags. It is saved only in this browser.',
+    intro: 'Aren had five evenings. You have this one. Fill in the plan with your family, copy it, print it, laminate the card with phone numbers and put it in the go-bags. It is saved only in this browser.',
     filled: 'Filled in: {n} / {total}', page: 'p. {p}',
     copy: 'Copy the plan', check: 'Check the go-bag', clear: 'Clear',
     clearTitle: 'Clear the plan?', clearMsg: 'All fields will be deleted from this browser.', cancel: 'Cancel', ok: 'Clear',
@@ -101,7 +102,7 @@ export default {
   },
   ach: {
     first: { t: 'First ending', x: 'Reach any ending.' },
-    together: { t: 'Together', x: 'Survive together in Gorno Pole.' },
+    together: { t: 'Together', x: 'Survive together in Tirna.' },
     quiet: { t: 'Not a single shot', x: 'Leave before the war starts.' },
     letter: { t: 'A letter', x: 'Mobilized, but with a contact plan.' },
     unscathed: { t: 'Not a scratch', x: 'A good ending with full health.' },
@@ -130,8 +131,8 @@ export default {
     none: 'Not a single decision against the book\'s advice. Excellent.', good: 'Successful rolls and attempts: {n}',
     gameTq: 'The tourniquet', gameCamp: 'The camp plan'
   },
-  family: { title: 'Family', you: 'You', mila: 'Mila', dara: 'Dara', niki: 'Niki', baba: 'Grandma Siyka',
-    with: 'with you', village: 'in the village', away: 'separated', city: 'in Lyulin', unknown: 'no news', ok: 'fine', hurt: 'wounded', badly: 'badly wounded', sick: 'sick', sickF: 'sick', you_hurt: 'wounded' },
+  family: { title: 'Family', you: 'You', mila: 'Nera', dara: 'Tali', niki: 'Kai', baba: 'Grandma Oda',
+    with: 'with you', village: 'in the village', away: 'separated', city: 'in Ormel', unknown: 'no news', ok: 'fine', hurt: 'wounded', badly: 'badly wounded', sick: 'sick', sickF: 'sick', you_hurt: 'wounded' },
   tq: {
     title: 'The tourniquet', step1: 'The leg is bleeding above the knee. Tap where you put the tourniquet.',
     step2: 'Where do you write the time?', cheek: 'On her cheek', hand: 'On her hand', none: 'I\'ll remember it',
