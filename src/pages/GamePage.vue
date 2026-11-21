@@ -5,6 +5,10 @@
         <SceneArt :scene="n.scene" class="story-art" />
 
         <div class="story-body">
+          <div class="story-progress" :title="t('progress.short', { p: state.progress || 0 })">
+            <div class="story-progress-bar" :style="{ width: (state.progress || 0) + '%' }" />
+            <div class="story-progress-mark" :style="{ left: QUIZ_UNLOCK + '%' }" />
+          </div>
           <div class="row items-center no-wrap q-gutter-x-sm">
             <div class="kicker col">{{ chapterName(n.ch) }}</div>
             <q-chip v-if="clockText" dense square class="clock-chip" icon="schedule">{{ clockText }}</q-chip>
@@ -82,7 +86,7 @@
             </q-card-section>
             <q-card-actions align="center" class="q-pb-lg q-gutter-sm">
               <q-btn unelevated color="primary" icon="edit_note" :label="t('game.toPlan')" to="/plan" />
-              <q-btn outline color="accent" icon="quiz" :label="t('nav.quiz')" to="/test" />
+              <q-btn v-if="quizUnlocked" outline color="accent" icon="quiz" :label="t('nav.quiz')" to="/test" />
               <q-btn outline color="accent" icon="menu_book" :label="t('game.toHandbook')" to="/narachnik" />
               <q-btn flat color="grey-4" icon="replay" :label="t('game.restart')" @click="restart" />
             </q-card-actions>
@@ -145,7 +149,7 @@ import { PREP, PREP_LIMIT, TIP_TOTAL, TIPS, ITEMS } from '../data/story'
 import { story as storyRef } from '../i18n'
 import {
   state, node, nodeText, visibleText, choiceState, choiceLabel, goto, choose, resolve, setPrep, setPack, restart,
-  endingKey, endingType, flagName, chapterName, has, clock, ENDING_KEYS
+  endingKey, endingType, flagName, chapterName, has, clock, ENDING_KEYS, quizUnlocked, QUIZ_UNLOCK
 } from '../data/game'
 import { setScene, speak, stopSpeak, canSpeak } from '../data/audio'
 

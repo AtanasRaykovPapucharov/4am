@@ -22,6 +22,7 @@
 
       <!-- числа -->
       <div class="tiles q-mt-lg">
+        <div class="tile"><div class="tile-n">{{ bestProgress }}<small>%</small></div><div class="tile-l">{{ t('progress.label') }}</div></div>
         <div class="tile"><div class="tile-n">{{ profile.runs.length }}</div><div class="tile-l">{{ t('profile.games') }}</div></div>
         <div class="tile"><div class="tile-n">{{ ctx.endings.size }}<small>/{{ ENDING_KEYS.length }}</small></div><div class="tile-l">{{ t('profile.endings') }}</div></div>
         <div class="tile"><div class="tile-n">{{ ctx.tips }}<small>/{{ TIP_TOTAL }}</small></div><div class="tile-l">{{ t('profile.tips') }}</div></div>
@@ -103,7 +104,7 @@ import { ref, computed } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { PREP, TIP_TOTAL } from '../data/story'
-import { state, endingType, ENDING_KEYS } from '../data/game'
+import { state, endingType, ENDING_KEYS, bestProgress } from '../data/game'
 import { profile, AVATARS, exportAll, importAll, resetProfile } from '../data/profile'
 import { ACHIEVEMENTS, context } from '../data/achievements'
 import { story as storyRef } from '../i18n'

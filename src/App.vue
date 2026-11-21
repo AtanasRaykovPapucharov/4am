@@ -31,8 +31,17 @@
             <q-item-label caption>{{ t('nav.' + l.k + 'C') }}</q-item-label>
           </q-item-section>
         </q-item>
+        <q-separator class="q-my-sm" />
+        <q-item :clickable="quizUnlocked" v-ripple="quizUnlocked" :to="quizUnlocked ? '/test' : undefined" exact
+          :class="{ 'quiz-locked': !quizUnlocked }" :aria-disabled="!quizUnlocked" @click="quizUnlocked && (drawer = false)">
+          <q-item-section avatar><q-icon :name="quizUnlocked ? 'quiz' : 'lock'" /></q-item-section>
+          <q-item-section>
+            <q-item-label>{{ t('nav.quiz') }}</q-item-label>
+            <q-item-label caption>{{ quizUnlocked ? t('nav.quizC') : t('nav.quizLocked', { n: QUIZ_UNLOCK, p: bestProgress }) }}</q-item-label>
+            <q-linear-progress v-if="!quizUnlocked" :value="bestProgress / QUIZ_UNLOCK" color="accent" track-color="grey-9" rounded size="4px" class="q-mt-xs" />
+          </q-item-section>
+        </q-item>
       </q-list>
-      <div class="q-pa-lg text-caption text-grey-6">{{ t('nav.note') }}</div>
     </q-drawer>
 
     <SettingsDialog v-model="settingsOpen" />
@@ -51,6 +60,7 @@ import SettingsDialog from './components/SettingsDialog.vue'
 import './data/settings'
 import { LOCALES, setLocale } from './i18n'
 import { profile, AVATARS } from './data/profile'
+import { quizUnlocked, bestProgress, QUIZ_UNLOCK } from './data/game'
 const { t, locale } = useI18n()
 const drawer = ref(false)
 const settingsOpen = ref(false)
@@ -61,9 +71,9 @@ const links = [
   { to: '/igra', icon: 'casino', k: 'play' },
   { to: '/karta', icon: 'map', k: 'map' },
   { to: '/narachnik', icon: 'menu_book', k: 'handbook' },
-  { to: '/test', icon: 'quiz', k: 'quiz' },
   { to: '/plan', icon: 'edit_note', k: 'plan' },
   { to: '/proverka', icon: 'checklist', k: 'check' },
-  { to: '/profil', icon: 'person', k: 'profile' }
+  { to: '/profil', icon: 'person', k: 'profile' },
+  { to: '/za-igrata', icon: 'info', k: 'about' }
 ]
 </script>

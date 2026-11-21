@@ -33,8 +33,9 @@
         <q-btn outline color="accent" icon="menu_book" :label="t('nav.handbook')" to="/narachnik" />
         <q-btn outline color="accent" icon="edit_note" :label="t('nav.plan')" to="/plan" />
         <q-btn outline color="accent" icon="checklist" :label="t('nav.check')" to="/proverka" />
+        <q-btn v-if="quizUnlocked" outline color="accent" icon="quiz" :label="t('nav.quiz')" to="/test" />
       </div>
-      <div class="text-caption text-grey-6 q-mt-lg">{{ t('home.source') }}</div>
+      <div class="q-mt-lg"><q-btn flat dense no-caps color="grey-5" icon="info" :label="t('nav.about')" to="/za-igrata" /></div>
     </section>
   </q-page>
 </template>
@@ -44,7 +45,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import SceneArt from '../components/SceneArt.vue'
 import { NODES, TIP_TOTAL } from '../data/story'
-import { started, restart, ENDING_KEYS } from '../data/game'
+import { started, restart, ENDING_KEYS, quizUnlocked } from '../data/game'
 import { profile } from '../data/profile'
 const { t } = useI18n()
 const router = useRouter()

@@ -251,3 +251,10 @@ body.hc .tip-card, body.hc .plan-card, body.hc .tile { border-color: #ffffff !im
 /* висок контраст: по-видим плъзгач */
 body.hc { --sb-thumb: rgba(255, 255, 255, .45); --sb-thumb-hover: rgba(255, 255, 255, .7); }
 @media print { ::-webkit-scrollbar { display: none; } }
+
+/* прогрес и заключен тест */
+.story-progress { position: relative; height: 3px; background: #26292d; border-radius: 3px; margin-bottom: 14px; }
+.story-progress-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ember); border-radius: 3px; transition: width .6s ease; }
+.story-progress-mark { position: absolute; top: -3px; width: 2px; height: 9px; background: var(--amber); border-radius: 1px; }
+.quiz-locked { opacity: .6; cursor: default; }
+.about-text { line-height: 1.65; color: #d8d1bf; }

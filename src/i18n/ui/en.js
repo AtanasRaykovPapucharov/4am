@@ -11,8 +11,9 @@ export default {
     plan: 'Your plan', planC: 'Family emergency plan',
     profile: 'Profile', profileC: 'Name, achievements, history',
     quiz: 'Quiz', quizC: 'Test what you learned',
+    about: 'About', aboutC: 'Source and notes',
+    quizLocked: 'Locked until {n}% of the story. Now: {p}%',
     check: 'Checklist', checkC: 'Go-bag, home, car',
-    note: 'The scenario is a product of the authors\' imagination. This game is not medical or military advice.'
   },
   stats: {
     hp: 'Health', sup: 'Supplies', calm: 'Composure',
@@ -33,8 +34,7 @@ export default {
     h3: 'Protect your Health, Supplies and Composure. At zero health the road ends.',
     h4: 'Every piece of advice you meet goes into the Handbook. Your route is drawn on the Map.',
     h5: 'At the end, write your own family plan, the real one.',
-    stats: '{nodes} scenes, {endings} endings, {tips} lessons',
-    source: 'Advice based on "A Complete Guide to Surviving in Wartime. For Civilians and the Mobilized" by Nikolay Kostov, Sofia, 2022. The story, the characters and the places are fictional. Medical procedures are for orientation only and do not replace training or a doctor.'
+    stats: '{nodes} scenes, {endings} endings, {tips} lessons'
   },
   game: {
     picked: 'Chosen: {n} / {max}',
@@ -161,5 +161,13 @@ export default {
     font: 'Text size', contrast: 'High contrast', keys: 'Keys: 1-9 to choose, Enter for dice, R to read aloud.',
     read: 'Read', stop: 'Stop'
   },
-  plan2: { print: 'Print' }
+  plan2: { print: 'Print' },
+  about: {
+    kicker: 'About', title: 'About the game',
+    scenario: 'Scenario', note: 'The scenario is a product of the authors\' imagination. This game is not medical or military advice.',
+    sourceT: 'Source of the advice', source: 'Advice based on "A Complete Guide to Surviving in Wartime. For Civilians and the Mobilized" by Nikolay Kostov, Sofia, 2022. The story, the characters and the places are fictional. Medical procedures are for orientation only and do not replace training or a doctor.',
+    progressT: 'Your progress', progress: 'Furthest point in the story: {p}%. The quiz unlocks at {n}%.'
+  },
+  quizLock: { title: 'The quiz is locked', text: 'Get through at least {n}% of the story to unlock the quiz. You are at {p}%.', play: 'Back to the game' },
+  progress: { label: 'Story progress', short: '{p}% of the story' }
 }

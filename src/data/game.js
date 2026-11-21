@@ -1,7 +1,8 @@
 import { reactive, computed, watch } from 'vue'
 import { NODES, START, START_STATS, STATS, PREP, ITEMS, PACK_LIMIT, BAG_KG, SEASONS, EVENT_POOLS } from './story'
 import { story } from '../i18n'
-import { recordRun } from './profile'
+import { recordRun, profile } from './profile'
+import { PROGRESS, QUIZ_UNLOCK } from './progress'
 
 const KEY = 'chetiri-sutrinta-v3'
 export const ENDING_KEYS = ['vacation', 'bad', 'dead', 'together', 'scars', 'barely', 'letter', 'silence']
@@ -11,7 +12,7 @@ function fresh () {
   const season = SEASONS[Math.floor(Math.random() * SEASONS.length)]
   return {
     node: START, stats: { ...START_STATS }, flags: [season], tips: [], history: [START], rolls: 0, rollsOk: 0,
-    endings: [], recorded: false, runStart: Date.now(), log: [], seenEv: [], after: null, season
+    endings: [], recorded: false, runStart: Date.now(), log: [], seenEv: [], after: null, progress: 0, season
   }
 }
 function load () {
@@ -82,6 +83,8 @@ export function goto (id) {
   ;(n.fx || []).forEach(f => { if (test(f.if)) applyEffects(f.e) })
   if (n.use) removeFlags(n.use)
   if (n.tip && !state.tips.includes(n.tip)) state.tips.push(n.tip)
+  if (PROGRESS[id] !== undefined && PROGRESS[id] > (state.progress || 0)) state.progress = PROGRESS[id]
+  if ((state.progress || 0) > (profile.maxProgress || 0)) profile.maxProgress = state.progress
   if (state.stats.hp <= 0 && !n.ending && n.type !== 'final') { goto('end_dead'); return }
   const e = endingKey()
   if (e && !state.endings.includes(e)) state.endings.push(e)
@@ -201,3 +204,7 @@ export function restart () {
 }
 
 export const started = computed(() => state.history.length > 1)
+// тестът се отключва при 70% от историята (най-добрият достигнат прогрес)
+export const bestProgress = computed(() => Math.max(profile.maxProgress || 0, state.progress || 0))
+export const quizUnlocked = computed(() => bestProgress.value >= QUIZ_UNLOCK)
+export { QUIZ_UNLOCK }

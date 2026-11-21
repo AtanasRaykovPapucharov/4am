@@ -5,7 +5,17 @@
       <h1 class="story-title">{{ t('quiz.title') }}</h1>
       <p class="text-grey-5">{{ t('quiz.intro', { n: N }) }}</p>
 
-      <template v-if="idx < N">
+      <q-card v-if="!quizUnlocked" flat class="plan-card q-mt-md">
+        <q-card-section class="text-center q-pa-lg">
+          <q-icon name="lock" size="44px" class="text-accent" />
+          <div class="ending-title q-mt-sm">{{ t('quizLock.title') }}</div>
+          <div class="q-mt-sm text-grey-4">{{ t('quizLock.text', { n: QUIZ_UNLOCK, p: bestProgress }) }}</div>
+          <q-linear-progress :value="bestProgress / QUIZ_UNLOCK" color="accent" track-color="grey-9" rounded size="8px" class="q-mt-md" />
+          <q-btn unelevated color="primary" icon="casino" :label="t('quizLock.play')" to="/igra" class="q-mt-lg" />
+        </q-card-section>
+      </q-card>
+
+      <template v-else-if="idx < N">
         <div class="text-caption text-grey-5">{{ t('quiz.q', { i: idx + 1, n: N }) }}</div>
         <q-linear-progress :value="idx / N" color="accent" track-color="grey-9" rounded size="6px" class="q-my-sm" />
         <div class="quiz-q q-mt-md">{{ cur.q }}</div>
@@ -49,6 +59,7 @@ import { useI18n } from 'vue-i18n'
 import { TIPS, QUIZ } from '../data/story'
 import { story as storyRef } from '../i18n'
 import { profile } from '../data/profile'
+import { quizUnlocked, bestProgress, QUIZ_UNLOCK } from '../data/game'
 const { t } = useI18n()
 const story = computed(() => storyRef.value)
 const N = 6
@@ -72,7 +83,7 @@ function next () {
   }
 }
 function onKey (e) {
-  if (idx.value >= N) return
+  if (!quizUnlocked.value || idx.value >= N) return
   const n = parseInt(e.key, 10)
   if (!answered.value && n >= 1 && n <= 3) answer(n - 1)
   else if (answered.value && e.key === 'Enter') next()
