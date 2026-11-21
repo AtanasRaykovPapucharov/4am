@@ -220,3 +220,34 @@ body.hc .tip-card, body.hc .plan-card, body.hc .tile { border-color: #ffffff !im
 .qa-right.q-btn--outline::before { border-color: #5f9e6e !important; }
 .qa-wrong.q-btn--outline::before { border-color: var(--ember) !important; }
 .qa-dim { opacity: .5; }
+
+/* Плъзгачи: тънки и леки навсякъде (страница, меню, диалози, текстови полета, раздели) */
+:root {
+  --sb-size: 6px;
+  --sb-thumb: rgba(233, 228, 214, .16);
+  --sb-thumb-hover: rgba(233, 228, 214, .34);
+  --sb-thumb-active: rgba(200, 64, 42, .7);
+}
+/* Firefox (Chrome 121+ игнорира ::-webkit-scrollbar, ако тези свойства са зададени, затова само тук) */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+  *:hover { scrollbar-color: var(--sb-thumb-hover) transparent; }
+}
+/* Chromium, Safari, Edge */
+::-webkit-scrollbar { width: var(--sb-size); height: var(--sb-size); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background .2s;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-active); background-clip: padding-box; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+/* хоризонтални ленти (раздели, таблици) още по-тънки */
+.q-tabs__content::-webkit-scrollbar, .scroll::-webkit-scrollbar { height: 4px; }
+/* висок контраст: по-видим плъзгач */
+body.hc { --sb-thumb: rgba(255, 255, 255, .45); --sb-thumb-hover: rgba(255, 255, 255, .7); }
+@media print { ::-webkit-scrollbar { display: none; } }
