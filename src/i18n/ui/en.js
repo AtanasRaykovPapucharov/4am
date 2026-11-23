@@ -173,6 +173,8 @@ export default {
   quizLock: { title: 'The quiz is locked', text: 'Get through at least {n}% of the story to unlock the quiz. You are at {p}%.', play: 'Back to the game' },
   progress: { label: 'Story progress', short: '{p}% of the story' },
   extra: {
+    mute: 'Mute', unmute: 'Unmute', sfx: 'Sound effects', sfxHint: 'Very quiet sounds for choices, new scenes, new advice, dice and stat changes.',
+    close: 'Close',
     hard: 'Hard mode', hardHint: 'For a new game: only 3 preparations, fewer supplies and -1 on every roll.',
     share: 'Share result', copied: 'Result copied.', achNew: 'New achievement: {a}',
     shareText: 'Four in the Morning: "{e}". Lessons: {tips}/{total}, bad decisions: {m}, season: {s}{h}.'

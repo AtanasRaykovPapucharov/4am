@@ -86,7 +86,7 @@ function build (scene) {
 
 export function setScene (scene) {
   current = scene
-  if (!settings.sound || !ensure()) return
+  if (!settings.sound || settings.muted || !ensure()) return
   try { if (ctx.state === 'suspended') ctx.resume() } catch (e) {}
   build(scene)
   master.gain.setTargetAtTime(settings.volume * 0.6, ctx.currentTime, 0.8)
@@ -98,20 +98,46 @@ export function stopSound () {
   setTimeout(stopLayers, 900)
 }
 
-// кратък звук на заровете
-export function diceSound () {
-  if (!settings.sound || !ensure()) return
-  for (let i = 0; i < 6; i++) {
-    const t = ctx.currentTime + i * 0.07 + Math.random() * 0.03
-    const b = ctx.createBufferSource(); b.buffer = noiseBuffer('white')
-    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 1500
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04)
-    b.connect(f); f.connect(g); g.connect(ctx.destination); b.start(t); b.stop(t + 0.05)
+// ── много леки звукови ефекти (без файлове)
+const sfxOn = () => settings.sfx !== false && !settings.muted && settings.volume > 0 && ensure()
+function resume () { try { if (ctx.state === 'suspended') ctx.resume() } catch (e) {} }
+function tone (freq, dur, vol, type = 'sine', delay = 0, slide = 0) {
+  const t = ctx.currentTime + delay
+  const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t)
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur)
+  const g = ctx.createGain()
+  const v = vol * settings.volume
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t + 0.012)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02)
+}
+function noise (dur, vol, freq, delay = 0, q = 0.8) {
+  const t = ctx.currentTime + delay
+  const b = ctx.createBufferSource(); b.buffer = noiseBuffer('white')
+  const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q
+  const g = ctx.createGain(); const v = vol * settings.volume
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t + dur * 0.3)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur)
+  b.connect(f); f.connect(g); g.connect(ctx.destination); b.start(t, Math.random()); b.stop(t + dur + 0.02)
+}
+export const sfx = {
+  click () { if (!sfxOn()) return; resume(); tone(1150, 0.045, 0.035, 'triangle') },
+  page () { if (!sfxOn()) return; resume(); noise(0.22, 0.05, 2400, 0, 0.6); noise(0.16, 0.03, 4200, 0.06, 0.7) },
+  chime () { if (!sfxOn()) return; resume(); tone(659, 0.5, 0.04); tone(988, 0.7, 0.03, 'sine', 0.09) },
+  achievement () { if (!sfxOn()) return; resume(); [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.55, 0.035, 'sine', i * 0.08)) },
+  good () { if (!sfxOn()) return; resume(); tone(587, 0.25, 0.04, 'triangle'); tone(880, 0.4, 0.035, 'triangle', 0.1) },
+  bad () { if (!sfxOn()) return; resume(); tone(220, 0.45, 0.045, 'triangle', 0, -70) },
+  up () { if (!sfxOn()) return; resume(); tone(740, 0.12, 0.025, 'sine', 0, 160) },
+  down () { if (!sfxOn()) return; resume(); tone(160, 0.22, 0.05, 'sine', 0, -50) },
+  dice () {
+    if (!sfxOn()) return; resume()
+    for (let i = 0; i < 6; i++) noise(0.045, 0.12, 2500 + Math.random() * 1500, i * 0.07 + Math.random() * 0.03, 2)
   }
 }
+export function diceSound () { sfx.dice() }
 
-watch(() => settings.sound, on => { if (on) setScene(current || 'night'); else stopSound() })
-watch(() => settings.volume, v => { if (ctx && settings.sound) master.gain.setTargetAtTime(v * 0.6, ctx.currentTime, 0.2) })
+watch(() => settings.sound && !settings.muted, on => { if (on) setScene(current || 'night'); else stopSound() })
+watch(() => settings.volume, v => { if (ctx && settings.sound && !settings.muted) master.gain.setTargetAtTime(v * 0.6, ctx.currentTime, 0.2) })
 
 // ── четене на глас
 export function speak (text, lang) {

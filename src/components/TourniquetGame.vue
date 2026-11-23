@@ -50,6 +50,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { sfx } from '../data/audio'
 const props = defineProps({ open: Boolean })
 defineEmits(['done'])
 const { t } = useI18n()
@@ -59,6 +60,6 @@ watch(() => props.open, o => { if (o) { step.value = 1; zone.value = null; where
 const zoneOk = computed(() => zone.value === 'A' || zone.value === 'B')
 const zoneMsg = computed(() => ({ A: t('tq.okA'), B: t('tq.okB'), C: t('tq.badC'), D: t('tq.badD') }[zone.value] || ''))
 const success = computed(() => zoneOk.value && where.value === 'cheek')
-function pickZone (k) { zone.value = k; setTimeout(() => { step.value = 2 }, 250) }
-function pickWhere (w) { where.value = w; step.value = 3 }
+function pickZone (k) { sfx.click(); zone.value = k; setTimeout(() => { step.value = 2 }, 250) }
+function pickWhere (w) { where.value = w; step.value = 3; if (success.value) sfx.good(); else sfx.bad() }
 </script>

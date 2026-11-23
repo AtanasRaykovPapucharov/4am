@@ -161,7 +161,7 @@ import {
   endingKey, endingType, flagName, chapterName, has, clock, ENDING_KEYS, quizUnlocked, QUIZ_UNLOCK, prepLimit, recap
 } from '../data/game'
 import { useQuasar } from 'quasar'
-import { setScene, speak, stopSpeak, canSpeak } from '../data/audio'
+import { setScene, speak, stopSpeak, canSpeak, sfx } from '../data/audio'
 
 const { t, locale } = useI18n()
 const n = node
@@ -200,6 +200,7 @@ let gameChoice = null, gameIdx = 0
 function pick (c, i) {
   if (choiceState(c).locked) return
   stopSpeak(); speaking.value = false
+  sfx.click()
   if (c.roll) { pending.value = c; pendingIdx.value = i; return }
   if (c.game) { gameChoice = c; gameIdx = i; game.value = c.game; return }
   choose(c, i)
@@ -221,6 +222,7 @@ watch(() => ({ ...state.stats }), cur => {
       if (v) {
         const id = ++did
         deltas.value.push({ id, k, v })
+        if (v > 0) sfx.up(); else sfx.down()
         setTimeout(() => { deltas.value = deltas.value.filter(x => x.id !== id) }, 2200)
       }
       delete pendingD[k]
@@ -238,6 +240,10 @@ async function share () {
   })
   try { await navigator.clipboard.writeText(text); $q.notify({ message: t('extra.copied'), color: 'positive', icon: 'check' }) } catch (e) { $q.notify({ message: text, color: 'grey-9', timeout: 8000 }) }
 }
+
+// прелистване при нова сцена и звън при нов съвет
+watch(() => state.history.length, () => sfx.page())
+watch(() => state.tips.length, (a, b) => { if (a > b) setTimeout(() => sfx.chime(), 250) })
 
 // звук според сцената
 watch(() => n.value.scene, s => setScene(s), { immediate: true })

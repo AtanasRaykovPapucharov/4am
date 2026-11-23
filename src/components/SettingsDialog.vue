@@ -6,13 +6,20 @@
       </q-card-section>
       <q-card-section class="column q-gutter-md">
         <div>
-          <q-toggle v-model="settings.sound" :label="t('settings.sound')" color="primary" />
-          <div class="text-caption text-grey-5">{{ t('settings.soundHint') }}</div>
-          <div v-if="settings.sound" class="row items-center q-mt-sm">
-            <q-icon name="volume_down" class="q-mr-sm" />
-            <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" color="primary" class="col" :aria-label="t('settings.volume')" />
-            <q-icon name="volume_up" class="q-ml-sm" />
+          <div class="row items-center no-wrap">
+            <q-btn round flat dense :icon="settings.muted ? 'volume_off' : 'volume_up'" :color="settings.muted ? 'grey-5' : 'primary'" @click="settings.muted = !settings.muted; if (!settings.muted && settings.volume === 0) settings.volume = 0.5" :aria-label="settings.muted ? t('extra.unmute') : t('extra.mute')" />
+            <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" :color="settings.muted ? 'grey-7' : 'primary'" class="col q-ml-sm" :aria-label="t('settings.volume')"
+              @update:model-value="v => { if (v > 0) settings.muted = false }" />
+            <span class="q-ml-sm text-caption" style="min-width: 34px">{{ settings.muted ? t('extra.mute') : Math.round(settings.volume * 100) + '%' }}</span>
           </div>
+        </div>
+        <div>
+          <q-toggle v-model="settings.sfx" :label="t('extra.sfx')" color="primary" :disable="settings.muted" />
+          <div class="text-caption text-grey-5">{{ t('extra.sfxHint') }}</div>
+        </div>
+        <div>
+          <q-toggle v-model="settings.sound" :label="t('settings.sound')" color="primary" :disable="settings.muted" />
+          <div class="text-caption text-grey-5">{{ t('settings.soundHint') }}</div>
         </div>
         <div>
           <div class="q-mb-xs">{{ t('settings.font') }}</div>

@@ -40,7 +40,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
-import { diceSound } from '../data/audio'
+import { diceSound, sfx } from '../data/audio'
 import { useI18n } from 'vue-i18n'
 import { rollDice, choiceLabel, choiceWhy } from '../data/game'
 import { story } from '../i18n'
@@ -66,7 +66,7 @@ function throwDice () {
   let n = 0
   const timer = setInterval(() => {
     shown.value = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]
-    if (++n > 9) { clearInterval(timer); shown.value = r.d; rolling.value = false }
+    if (++n > 9) { clearInterval(timer); shown.value = r.d; rolling.value = false; if (r.ok) sfx.good(); else sfx.bad() }
   }, 70)
 }
 function onKey (e) {

@@ -46,6 +46,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { sfx } from '../data/audio'
 import { has } from '../data/game'
 const props = defineProps({ open: Boolean })
 defineEmits(['done'])
@@ -71,5 +72,5 @@ function arrive (km) {
 const picked = ref(null)
 watch(() => props.open, o => { if (o) picked.value = null })
 const msg = computed(() => ({ a: t('camp.okA'), b: t('camp.badB'), c: t('camp.badC') }[picked.value] || ''))
-function pick (k) { picked.value = k }
+function pick (k) { picked.value = k; if (k === 'a') sfx.good(); else sfx.bad() }
 </script>

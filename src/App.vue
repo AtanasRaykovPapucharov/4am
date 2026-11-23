@@ -7,8 +7,15 @@
           <img :src="logo" alt="04:03" class="brand-logo" /> <span class="gt-sm">{{ t('brand') }}</span>
         </q-toolbar-title>
         <div class="hdr-play">
-          <q-btn unelevated no-caps color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
+          <q-btn unelevated no-caps dense color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
             class="play-btn" :class="{ active: $route.path === '/igra' }" :aria-label="t('nav.play')" />
+        </div>
+        <div class="row no-wrap items-center q-mr-xs vol gt-xs">
+          <q-btn round flat dense :icon="volIcon" :aria-label="settings.muted ? t('extra.unmute') : t('extra.mute')" :aria-pressed="settings.muted" @click="toggleMute">
+            <q-tooltip>{{ settings.muted ? t('extra.unmute') : t('extra.mute') }}</q-tooltip>
+          </q-btn>
+          <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" dense color="grey-5" track-color="grey-9" thumb-size="12px"
+            class="vol-slider gt-sm" :aria-label="t('settings.volume')" @update:model-value="v => { if (v > 0 && settings.muted) settings.muted = false }" @change="sfx.click()" />
         </div>
         <q-btn round flat dense icon="tune" class="q-mr-xs" :aria-label="t('settings.title')" @click="settingsOpen = true">
           <q-tooltip>{{ t('settings.title') }}</q-tooltip>
@@ -25,7 +32,12 @@
     </q-header>
 
     <q-drawer v-model="drawer" overlay bordered :width="290" class="drawer no-print">
-      <div class="q-pa-lg drawer-title"><img :src="logo" alt="04:03" class="drawer-logo" /><div>{{ t('brand') }}</div></div>
+      <div class="q-pa-lg drawer-title relative-position">
+        <q-btn flat round dense icon="close" class="drawer-close" :aria-label="t('extra.close')" @click="drawer = false">
+          <q-tooltip>{{ t('extra.close') }}</q-tooltip>
+        </q-btn>
+        <img :src="logo" alt="04:03" class="drawer-logo" /><div>{{ t('brand') }}</div>
+      </div>
       <q-list>
         <q-item v-for="l in links" :key="l.to" clickable v-ripple :to="l.to" exact @click="drawer = false">
           <q-item-section avatar><q-icon :name="l.icon" /></q-item-section>
@@ -60,7 +72,8 @@ import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import StatBar from './components/StatBar.vue'
 import SettingsDialog from './components/SettingsDialog.vue'
-import './data/settings'
+import { settings } from './data/settings'
+import { sfx } from './data/audio'
 import { LOCALES, setLocale } from './i18n'
 import { profile, AVATARS } from './data/profile'
 import { quizUnlocked, bestProgress, QUIZ_UNLOCK, state } from './data/game'
@@ -69,6 +82,11 @@ import { useQuasar } from 'quasar'
 const { t, locale } = useI18n()
 const drawer = ref(false)
 const settingsOpen = ref(false)
+const volIcon = computed(() => settings.muted || settings.volume === 0 ? 'volume_off' : settings.volume < 0.4 ? 'volume_down' : 'volume_up')
+function toggleMute () {
+  settings.muted = !settings.muted
+  if (!settings.muted) { if (settings.volume === 0) settings.volume = 0.5; sfx.click() }
+}
 // известие при ново постижение
 const $q = useQuasar()
 const unlockedNow = computed(() => ACHIEVEMENTS.filter(a => a.test(context(profile, state))).map(a => a.id))
@@ -76,6 +94,7 @@ if (!profile.achSeen) profile.achSeen = [...unlockedNow.value]
 watch(unlockedNow, ids => {
   ids.filter(id => !profile.achSeen.includes(id)).forEach(id => {
     profile.achSeen.push(id)
+    sfx.achievement()
     $q.notify({ message: t('extra.achNew', { a: t('ach.' + id + '.t') }), caption: t('ach.' + id + '.x'), icon: 'emoji_events', color: 'amber-9', textColor: 'dark', position: 'top', timeout: 4000 })
   })
 })
