@@ -2,8 +2,8 @@
   <q-dialog :model-value="open" persistent>
     <q-card class="game-card wide-game">
       <q-card-section>
-        <div class="kicker">{{ t('camp.title') }}</div>
-        <div class="q-mt-sm">{{ t('camp.intro', { s: speedTxt }) }}</div>
+        <div class="kicker">{{ solo ? t('camp.titleSolo') : t('camp.title') }}</div>
+        <div class="q-mt-sm">{{ t(solo ? 'camp.introSolo' : 'camp.intro', { s: speedTxt }) }}</div>
       </q-card-section>
       <q-card-section>
         <svg viewBox="0 0 600 300" class="camp-svg" role="group" :aria-label="t('camp.pick')">
@@ -50,6 +50,7 @@ import { has } from '../data/game'
 const props = defineProps({ open: Boolean })
 defineEmits(['done'])
 const { t, locale } = useI18n()
+const solo = computed(() => has('split'))
 const speed = computed(() => has('split') ? 3 : has('mila_hurt') ? 1.5 : 2)
 const speedTxt = computed(() => Number(speed.value).toLocaleString(locale.value === 'en' ? 'en-GB' : 'bg-BG'))
 const places = computed(() => {

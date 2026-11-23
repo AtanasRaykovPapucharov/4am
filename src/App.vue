@@ -53,17 +53,29 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import StatBar from './components/StatBar.vue'
 import SettingsDialog from './components/SettingsDialog.vue'
 import './data/settings'
 import { LOCALES, setLocale } from './i18n'
 import { profile, AVATARS } from './data/profile'
-import { quizUnlocked, bestProgress, QUIZ_UNLOCK } from './data/game'
+import { quizUnlocked, bestProgress, QUIZ_UNLOCK, state } from './data/game'
+import { ACHIEVEMENTS, context } from './data/achievements'
+import { useQuasar } from 'quasar'
 const { t, locale } = useI18n()
 const drawer = ref(false)
 const settingsOpen = ref(false)
+// известие при ново постижение
+const $q = useQuasar()
+const unlockedNow = computed(() => ACHIEVEMENTS.filter(a => a.test(context(profile, state))).map(a => a.id))
+if (!profile.achSeen) profile.achSeen = [...unlockedNow.value]
+watch(unlockedNow, ids => {
+  ids.filter(id => !profile.achSeen.includes(id)).forEach(id => {
+    profile.achSeen.push(id)
+    $q.notify({ message: t('extra.achNew', { a: t('ach.' + id + '.t') }), caption: t('ach.' + id + '.x'), icon: 'emoji_events', color: 'amber-9', textColor: 'dark', position: 'top', timeout: 4000 })
+  })
+})
 const av = computed(() => AVATARS[profile.avatar] || AVATARS[0])
 const logo = import.meta.env.BASE_URL + 'logo.svg'
 const links = [

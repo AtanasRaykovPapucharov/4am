@@ -13,6 +13,7 @@
             <div class="kicker col">{{ chapterName(n.ch) }}</div>
             <q-chip v-if="clockText" dense square class="clock-chip" icon="schedule">{{ clockText }}</q-chip>
             <q-chip dense square class="clock-chip" :icon="seasonIcon">{{ flagName(state.season) }}</q-chip>
+            <q-chip v-if="state.hard" dense square class="clock-chip hard-chip" icon="local_fire_department">{{ t('extra.hard') }}</q-chip>
           </div>
           <div class="row items-start no-wrap">
             <h1 class="story-title col">{{ txt.t }}</h1>
@@ -34,10 +35,10 @@
 
           <!-- Подготовка -->
           <div v-if="n.type === 'prep'" class="q-mt-lg">
-            <div class="text-subtitle1 q-mb-md">{{ t('game.picked', { n: picked.length, max: PREP_LIMIT }) }}</div>
+            <div class="text-subtitle1 q-mb-md">{{ t('game.picked', { n: picked.length, max: prepLimit }) }}</div>
             <div class="prep-grid">
               <q-card v-for="p in PREP" :key="p.id" flat bordered class="prep-card cursor-pointer"
-                :class="{ on: picked.includes(p.id), off: !picked.includes(p.id) && picked.length >= PREP_LIMIT }"
+                :class="{ on: picked.includes(p.id), off: !picked.includes(p.id) && picked.length >= prepLimit }"
                 tabindex="0" role="checkbox" :aria-checked="picked.includes(p.id)" @click="toggle(p.id)" @keyup.enter.space="toggle(p.id)">
                 <q-card-section class="row no-wrap items-start">
                   <q-icon :name="p.icon" size="28px" class="q-mr-md prep-icon" />
@@ -61,7 +62,7 @@
             <q-card-section class="row no-wrap">
               <q-icon name="menu_book" size="26px" class="q-mr-md text-accent" />
               <div>
-                <div class="tip-kicker">{{ t('game.tipKicker', { p: TIPS[n.tip] }) }}</div>
+                <div class="tip-kicker">{{ t('game.tipKicker') }}</div>
                 <div class="text-weight-bold q-mt-xs">{{ story.tips[n.tip][0] }}</div>
                 <div class="q-mt-xs tip-text">{{ story.tips[n.tip][1] }}</div>
               </div>
@@ -88,14 +89,15 @@
               <q-btn unelevated color="primary" icon="edit_note" :label="t('game.toPlan')" to="/plan" />
               <q-btn v-if="quizUnlocked" outline color="accent" icon="quiz" :label="t('nav.quiz')" to="/test" />
               <q-btn outline color="accent" icon="menu_book" :label="t('game.toHandbook')" to="/narachnik" />
+              <q-btn outline color="positive" icon="share" :label="t('extra.share')" @click="share" />
               <q-btn flat color="grey-4" icon="replay" :label="t('game.restart')" @click="restart" />
             </q-card-actions>
           </q-card>
 
           <!-- Избори -->
           <div v-if="!ending && n.type !== 'pack'" class="choices q-mt-xl">
-            <q-btn v-if="n.type === 'prep'" unelevated color="primary" class="choice-btn full-width" :disable="picked.length !== PREP_LIMIT" icon-right="arrow_forward"
-              :label="picked.length === PREP_LIMIT ? t('game.prepDone') : t('game.prepMore', { n: PREP_LIMIT - picked.length })" @click="confirmPrep" />
+            <q-btn v-if="n.type === 'prep'" unelevated color="primary" class="choice-btn full-width" :disable="picked.length !== prepLimit" icon-right="arrow_forward"
+              :label="picked.length === prepLimit ? t('game.prepDone') : t('game.prepMore', { n: prepLimit - picked.length })" @click="confirmPrep" />
             <template v-else v-for="(c, i) in n.choices" :key="i">
               <q-btn v-if="!choiceState(c).hidden" no-caps outline align="left" class="choice-btn full-width"
                 :class="{ locked: choiceState(c).locked }" :disable="choiceState(c).locked" @click="pick(c, i)">
@@ -118,6 +120,14 @@
         </div>
       </article>
     </transition>
+
+    <div class="deltas" aria-live="polite">
+      <transition-group name="delta">
+        <div v-for="d in deltas" :key="d.id" class="delta" :class="d.v > 0 ? 'up' : 'down'">
+          <q-icon :name="STATS[d.k].icon" size="16px" /> {{ d.v > 0 ? '+' : '' }}{{ d.v }} {{ t('stats.' + d.k) }}
+        </div>
+      </transition-group>
+    </div>
 
     <DiceDialog :choice="pending" :node-id="state.node" :index="pendingIdx" @done="onRoll" @close="pending = null" />
     <TourniquetGame :open="game === 'tq'" @done="onGame" />
@@ -145,12 +155,13 @@ import FamilyPanel from '../components/FamilyPanel.vue'
 import RecapCard from '../components/RecapCard.vue'
 import TourniquetGame from '../components/TourniquetGame.vue'
 import CampGame from '../components/CampGame.vue'
-import { PREP, PREP_LIMIT, TIP_TOTAL, TIPS, ITEMS } from '../data/story'
+import { PREP, PREP_LIMIT, TIP_TOTAL, TIPS, ITEMS, STATS } from '../data/story'
 import { story as storyRef } from '../i18n'
 import {
   state, node, nodeText, visibleText, choiceState, choiceLabel, goto, choose, resolve, setPrep, setPack, restart,
-  endingKey, endingType, flagName, chapterName, has, clock, ENDING_KEYS, quizUnlocked, QUIZ_UNLOCK
+  endingKey, endingType, flagName, chapterName, has, clock, ENDING_KEYS, quizUnlocked, QUIZ_UNLOCK, prepLimit, recap
 } from '../data/game'
+import { useQuasar } from 'quasar'
 import { setScene, speak, stopSpeak, canSpeak } from '../data/audio'
 
 const { t, locale } = useI18n()
@@ -177,7 +188,7 @@ watch(() => state.node, () => { picked.value = PREP.filter(p => state.flags.incl
 function toggle (id) {
   const i = picked.value.indexOf(id)
   if (i >= 0) picked.value.splice(i, 1)
-  else if (picked.value.length < PREP_LIMIT) picked.value.push(id)
+  else if (picked.value.length < prepLimit.value) picked.value.push(id)
 }
 function confirmPrep () { setPrep(picked.value); goto(picked.value.includes('bag') ? 'pack' : n.value.next) }
 function confirmPack (ids) { setPack(ids); goto(n.value.next) }
@@ -196,6 +207,38 @@ function pick (c, i) {
 }
 function onRoll (ok) { const c = pending.value; pending.value = null; resolve(c, pendingIdx.value, ok) }
 function onGame (ok) { const c = gameChoice; game.value = null; resolve(c, gameIdx, ok) }
+
+// плаващи промени на показателите след всеки избор
+const deltas = ref([])
+let prev = { ...state.stats }, did = 0, timer = null
+const pendingD = {}
+watch(() => ({ ...state.stats }), cur => {
+  if (n.value.ch !== 'p') Object.keys(cur).forEach(k => { pendingD[k] = (pendingD[k] || 0) + cur[k] - prev[k] })
+  prev = { ...cur }
+  // събираме промените за кратко, за да се вижда само крайният резултат
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    Object.entries(pendingD).forEach(([k, v]) => {
+      if (v) {
+        const id = ++did
+        deltas.value.push({ id, k, v })
+        setTimeout(() => { deltas.value = deltas.value.filter(x => x.id !== id) }, 2200)
+      }
+      delete pendingD[k]
+    })
+  }, 350)
+}, { deep: true })
+
+// споделяне на резултата
+const $q = useQuasar()
+async function share () {
+  const r = recap()
+  const text = t('extra.shareText', {
+    e: story.value.endings[ending.value][0], tips: state.tips.length, total: TIP_TOTAL,
+    m: r.mistakes.length, s: flagName(state.season), h: state.hard ? ' · ' + t('extra.hard') : ''
+  })
+  try { await navigator.clipboard.writeText(text); $q.notify({ message: t('extra.copied'), color: 'positive', icon: 'check' }) } catch (e) { $q.notify({ message: text, color: 'grey-9', timeout: 8000 }) }
+}
 
 // звук според сцената
 watch(() => n.value.scene, s => setScene(s), { immediate: true })

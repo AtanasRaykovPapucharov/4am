@@ -258,3 +258,13 @@ body.hc { --sb-thumb: rgba(255, 255, 255, .45); --sb-thumb-hover: rgba(255, 255,
 .story-progress-mark { position: absolute; top: -3px; width: 2px; height: 9px; background: var(--amber); border-radius: 1px; }
 .quiz-locked { opacity: .6; cursor: default; }
 .about-text { line-height: 1.65; color: #d8d1bf; }
+
+/* плаващи промени на показателите */
+.deltas { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 3000; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.delta { font-family: 'Oswald', sans-serif; font-size: 15px; padding: 5px 12px; border-radius: 99px; background: #1e2125; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.4); display: flex; align-items: center; gap: 6px; }
+.delta.up { color: #a9dcb5; border-color: #3d6b49; }
+.delta.down { color: #ffab9f; border-color: #7a2e26; }
+.delta-enter-active, .delta-leave-active { transition: all .4s ease; }
+.delta-enter-from { opacity: 0; transform: translateY(-10px); }
+.delta-leave-to { opacity: 0; transform: translateY(-16px); }
+.hard-chip { color: #ff8a7a !important; }

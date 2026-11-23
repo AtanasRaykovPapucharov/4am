@@ -37,5 +37,6 @@ export const ACHIEVEMENTS = [
   { id: 'packed', icon: 'backpack', test: c => c.bagChecked >= 30 },
   { id: 'quiz', icon: 'quiz', test: c => c.quizBest >= 6 },
   { id: 'packer', icon: 'fitness_center', test: c => c.runs.some(r => (r.flags || []).some(f => f.startsWith('i_')) && !(r.flags || []).includes('heavy') && r.type === 'good') },
+  { id: 'hardcore', icon: 'local_fire_department', test: c => c.runs.some(r => r.hard && r.type === 'good') },
   { id: 'bilingual', icon: 'translate', test: c => c.langs.includes('bg') && c.langs.includes('en') }
 ]

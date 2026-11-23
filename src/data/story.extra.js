@@ -221,6 +221,8 @@ export function patchNodes (NODES) {
   n.march.choices[0] = { game: 'camp', ok: 'river', fail: 'river', okFx: { calm: 1 }, failFx: { sup: -1, calm: -1 } }
   n.march.choices[1].roll.bonus.push('i_lamp')
   n.march.text.push(['h', 'heavy'], ['s', 's_summer'], ['m', 'mila_hurt'])
+  // въпросът „Колко ще вървите днес?“ винаги последен, точно преди изборите
+  n.march.text = n.march.text.filter(p => p !== 'f').concat('f')
   n.march.fx = [{ if: 'heavy', e: { hp: -1, calm: -1 } }, { if: 's_summer', e: { sup: -1 } }, { if: 'mila_hurt', e: { calm: -1 } }]
   // реката
   n.river.choices[0].roll.bonus = ['i_rope', 'i_rope', 'maps']

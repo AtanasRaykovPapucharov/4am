@@ -3,6 +3,8 @@ import bgB from '../src/i18n/story/bg.js'
 import enB from '../src/i18n/story/en.js'
 import bgX from '../src/i18n/story/bg.extra.js'
 import enX from '../src/i18n/story/en.extra.js'
+import bgS from '../src/i18n/story/bg.solo.js'
+import enS from '../src/i18n/story/en.solo.js'
 function merge(b,x){const o={...b,...x};['chapters','tips','bonus','flags'].forEach(k=>o[k]={...b[k],...x[k]});o.nodes={...b.nodes};for(const[id,t]of Object.entries(x.nodes))o.nodes[id]={...(b.nodes[id]||{}),...t};return o}
 const bg=merge(bgB,bgX), en=merge(enB,enX)
 const err=[]
@@ -29,4 +31,5 @@ for(const[L,T]of[['bg',bg],['en',en]]){
 }
 Object.values(NODES).forEach(n=>(n.choices||[]).forEach(c=>c.mistake&&used.add(c.mistake)))
 Object.keys(TIPS).filter(k=>!used.has(k)).forEach(k=>err.push('tip unused '+k))
+for(const[L,S,T]of[['bg',bgS,bg],['en',enS,en]])for(const[id,o]of Object.entries(S)){const n=NODES[id],t=T.nodes[id];if(!n){err.push(L+' solo missing node '+id);continue}for(const k of Object.keys(o)){if(k==='c_'){if(o.c_.length!==(n.choices||[]).length)err.push(`${L} solo ${id} c_ length`);o.c_.forEach((c,i)=>{if(n.choices[i].roll&&!Array.isArray(c))err.push(`${L} solo ${id} why ${i}`)})}else if(!(k in t))err.push(`${L} solo ${id} unknown key ${k}`)}if(/[–—]/.test(JSON.stringify(o)))err.push(L+' solo dash '+id)}
 console.log('nodes',Object.keys(NODES).length,'tips',Object.keys(TIPS).length);console.log(err.length?err.join('\n'):'OK')

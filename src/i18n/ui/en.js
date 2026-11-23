@@ -39,7 +39,7 @@ export default {
   game: {
     picked: 'Chosen: {n} / {max}',
     page: 'p. {p}',
-    tipKicker: 'From the handbook · p. {p}',
+    tipKicker: 'From the handbook',
     need: 'Needs: {x}',
     prepDone: 'Done, let\'s see if it\'s enough',
     prepMore: 'Choose {n} more',
@@ -117,6 +117,7 @@ export default {
     packed: { t: 'Bag packed', x: 'Tick at least 30 items on the go-bag list.' },
     quiz: { t: 'Top of the class', x: 'Answer all 6 quiz questions correctly.' },
     packer: { t: 'Travel light', x: 'A good ending with a bag under 15 kg.' },
+    hardcore: { t: 'No mercy', x: 'A good ending in hard mode.' },
     bilingual: { t: 'Bilingual', x: 'Play in both Bulgarian and English.' }
   },
   clock: { day: 'Day {d}', before: '{d} days before the war', at: '{d} · {t}' },
@@ -143,6 +144,7 @@ export default {
     result: 'Result', cont: 'Continue', wound: 'wound'
   },
   camp: {
+    titleSolo: 'Where to stop', introSolo: 'You set off at 8:00, sunset is at 17:40. Stop about three hours before sunset. Speed: {s} km/h, a 30-minute rest every 2 hours.',
     title: 'Where to stop', intro: 'You set off at 8:00, sunset is at 17:40. Stop about three hours before sunset. Speed: {s} km/h, a 30-minute rest every 2 hours.',
     a: 'The stream at the forest edge', b: 'The open field past the forest', c: 'Deep in the forest, no water',
     dist: '{km} km, arriving around {h}', pick: 'Choose a camp site',
@@ -169,5 +171,10 @@ export default {
     progressT: 'Your progress', progress: 'Furthest point in the story: {p}%. The quiz unlocks at {n}%.'
   },
   quizLock: { title: 'The quiz is locked', text: 'Get through at least {n}% of the story to unlock the quiz. You are at {p}%.', play: 'Back to the game' },
-  progress: { label: 'Story progress', short: '{p}% of the story' }
+  progress: { label: 'Story progress', short: '{p}% of the story' },
+  extra: {
+    hard: 'Hard mode', hardHint: 'For a new game: only 3 preparations, fewer supplies and -1 on every roll.',
+    share: 'Share result', copied: 'Result copied.', achNew: 'New achievement: {a}',
+    shareText: 'Four in the Morning: "{e}". Lessons: {tips}/{total}, bad decisions: {m}, season: {s}{h}.'
+  }
 }

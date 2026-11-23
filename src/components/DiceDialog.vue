@@ -54,7 +54,7 @@ const result = ref(null)
 const rolling = ref(false)
 const shown = ref([6, 6])
 const pips = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] }
-const modLabel = f => f === '_calm' ? t('dice.calm') : f === '_panic' ? t('dice.panic') : (story.value.bonus[f] || f)
+const modLabel = f => f === '_calm' ? t('dice.calm') : f === '_panic' ? t('dice.panic') : f === '_hard' ? t('extra.hard') : (story.value.bonus[f] || f)
 
 watch(roll, () => { result.value = null; rolling.value = false; shown.value = [6, 6] })
 

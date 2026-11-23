@@ -9,6 +9,8 @@ import storyBgBase from './story/bg'
 import storyEnBase from './story/en'
 import storyBgExtra from './story/bg.extra'
 import storyEnExtra from './story/en.extra'
+import soloBg from './story/bg.solo'
+import soloEn from './story/en.solo'
 import contentBg from './content/bg'
 import contentEn from './content/en'
 import { addLang } from '../data/profile'
@@ -31,15 +33,17 @@ export const i18n = createI18n({
 
 export const locale = i18n.global.locale
 // сливане на основния текст с разширението
-function mergeStory (base, extra) {
+function mergeStory (base, extra, solo = {}) {
   const out = { ...base, ...extra }
   ;['chapters', 'tips', 'bonus', 'flags'].forEach(k => { out[k] = { ...(base[k] || {}), ...(extra[k] || {}) } })
   out.nodes = { ...base.nodes }
   Object.entries(extra.nodes || {}).forEach(([id, t]) => { out.nodes[id] = { ...(base.nodes[id] || {}), ...t } })
+  // варианти за самотния път (Арен разделен от семейството)
+  Object.entries(solo).forEach(([id, t]) => { if (out.nodes[id]) out.nodes[id] = { ...out.nodes[id], solo: t } })
   return out
 }
-const storyBg = mergeStory(storyBgBase, storyBgExtra)
-const storyEn = mergeStory(storyEnBase, storyEnExtra)
+const storyBg = mergeStory(storyBgBase, storyBgExtra, soloBg)
+const storyEn = mergeStory(storyEnBase, storyEnExtra, soloEn)
 const STORY = { bg: storyBg, en: storyEn }
 const CONTENT = { bg: contentBg, en: contentEn }
 export const story = computed(() => STORY[locale.value] || storyBg)

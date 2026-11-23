@@ -20,6 +20,10 @@
             :options="[{ label: 'A', value: 0.9 }, { label: 'A', value: 1 }, { label: 'A', value: 1.15 }, { label: 'A', value: 1.3 }]" class="font-toggle" />
         </div>
         <q-toggle v-model="settings.contrast" :label="t('settings.contrast')" color="primary" />
+        <div>
+          <q-toggle v-model="settings.hard" :label="t('extra.hard')" color="negative" />
+          <div class="text-caption text-grey-5">{{ t('extra.hardHint') }}</div>
+        </div>
         <div class="text-caption text-grey-5"><q-icon name="keyboard" class="q-mr-xs" />{{ t('settings.keys') }}</div>
         <div class="text-caption text-grey-6">{{ t('settings.ttsHint') }}</div>
       </q-card-section>

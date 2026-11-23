@@ -3,6 +3,7 @@ import { NODES, START, START_STATS, STATS, PREP, ITEMS, PACK_LIMIT, BAG_KG, SEAS
 import { story } from '../i18n'
 import { recordRun, profile } from './profile'
 import { PROGRESS, QUIZ_UNLOCK } from './progress'
+import { settings } from './settings'
 
 const KEY = 'chetiri-sutrinta-v3'
 export const ENDING_KEYS = ['vacation', 'bad', 'dead', 'together', 'scars', 'barely', 'letter', 'silence']
@@ -10,8 +11,9 @@ const AFTER = '@after'
 
 function fresh () {
   const season = SEASONS[Math.floor(Math.random() * SEASONS.length)]
+  const hard = !!settings.hard
   return {
-    node: START, stats: { ...START_STATS }, flags: [season], tips: [], history: [START], rolls: 0, rollsOk: 0,
+    hard, node: START, stats: { ...START_STATS, sup: START_STATS.sup - (hard ? 1 : 0) }, flags: [season], tips: [], history: [START], rolls: 0, rollsOk: 0,
     endings: [], recorded: false, runStart: Date.now(), log: [], seenEv: [], after: null, progress: 0, season
   }
 }
@@ -44,7 +46,11 @@ export function applyEffects (eff = {}, add = []) {
 const removeFlags = list => { state.flags = state.flags.filter(f => !(list || []).includes(f)) }
 
 // ── текстове
-export const nodeText = id => story.value.nodes[id] || {}
+export const nodeText = id => {
+  const t = story.value.nodes[id] || {}
+  // сам ли е Арен: разделен от семейството (не важи за главите на Нера и баба Ода)
+  return t.solo && has('split') ? { ...t, ...t.solo } : t
+}
 export function visibleText (id) {
   const n = NODES[id], t = nodeText(id)
   return (n.text || []).filter(p => !Array.isArray(p) || test(p[1])).map(p => t[Array.isArray(p) ? p[0] : p]).filter(Boolean)
@@ -91,7 +97,7 @@ export function goto (id) {
   if (e && !state.recorded) {
     state.recorded = true
     recordRun({
-      ending: e, type: endingType(e), stats: { ...state.stats }, season: state.season,
+      ending: e, type: endingType(e), stats: { ...state.stats }, season: state.season, hard: !!state.hard,
       prep: PREP.filter(p => has(p.id)).map(p => p.id), flags: [...state.flags],
       scenes: state.history.length, rolls: state.rolls, rollsOk: state.rollsOk,
       mistakes: state.log.filter(l => l.mistake).map(l => l.mistake),
@@ -176,6 +182,7 @@ export function rollDice (roll) {
   })
   if (state.stats.calm >= 7) mods.push({ flag: '_calm', v: 1 })
   if (state.stats.calm <= 2) mods.push({ flag: '_panic', v: -2 })
+  if (state.hard) mods.push({ flag: '_hard', v: -1 })
   const total = d[0] + d[1] + mods.reduce((s, m) => s + m.v, 0)
   const ok = total >= roll.target
   state.rolls++
@@ -187,7 +194,7 @@ export function rollDice (roll) {
 export function setPrep (ids) {
   state.flags = state.flags.filter(f => !PREP.some(p => p.id === f))
   ids.forEach(f => state.flags.push(f))
-  state.stats.sup = START_STATS.sup + (ids.includes('water') ? 2 : 0) + (ids.includes('village') ? 2 : 0) + (ids.includes('bag') ? 1 : 0)
+  state.stats.sup = START_STATS.sup - (state.hard ? 1 : 0) + (ids.includes('water') ? 2 : 0) + (ids.includes('village') ? 2 : 0) + (ids.includes('bag') ? 1 : 0)
   state.stats.calm = START_STATS.calm + (ids.includes('code') ? 1 : 0) + (ids.includes('people') ? 1 : 0)
 }
 export const packWeight = ids => Math.round((BAG_KG + ids.reduce((s, id) => s + ((ITEMS.find(i => i.id === id) || {}).kg || 0), 0)) * 10) / 10
@@ -204,6 +211,7 @@ export function restart () {
 }
 
 export const started = computed(() => state.history.length > 1)
+export const prepLimit = computed(() => state.hard ? 3 : 5)
 // тестът се отключва при 70% от историята (най-добрият достигнат прогрес)
 export const bestProgress = computed(() => Math.max(profile.maxProgress || 0, state.progress || 0))
 export const quizUnlocked = computed(() => bestProgress.value >= QUIZ_UNLOCK)
