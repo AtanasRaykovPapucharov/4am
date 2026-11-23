@@ -13,7 +13,7 @@
       <div class="column q-gutter-md">
         <q-card v-for="tip in filtered" :key="tip.id" flat class="tip-card" :class="{ lockedtip: !open(tip) }">
           <q-card-section class="row no-wrap">
-            <div class="page-badge">{{ tip.page }}</div>
+            <div class="page-badge"><q-icon name="menu_book" size="20px" /></div>
             <div class="col">
               <template v-if="open(tip)">
                 <div class="text-weight-bold">{{ text(tip)[0] }}</div>

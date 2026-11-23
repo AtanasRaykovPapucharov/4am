@@ -4,9 +4,12 @@
       <q-toolbar>
         <q-btn flat round dense icon="menu" :aria-label="t('nav.menu')" @click="drawer = !drawer" />
         <q-toolbar-title class="brand" @click="$router.push('/')">
-          <img :src="logo" alt="04:03" class="brand-logo" /> <span class="gt-xs">{{ t('brand') }}</span>
+          <img :src="logo" alt="04:03" class="brand-logo" /> <span class="gt-sm">{{ t('brand') }}</span>
         </q-toolbar-title>
-        <StatBar v-if="$route.path === '/igra'" class="gt-sm q-mr-md" />
+        <div class="hdr-play">
+          <q-btn unelevated no-caps color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
+            class="play-btn" :class="{ active: $route.path === '/igra' }" :aria-label="t('nav.play')" />
+        </div>
         <q-btn round flat dense icon="tune" class="q-mr-xs" :aria-label="t('settings.title')" @click="settingsOpen = true">
           <q-tooltip>{{ t('settings.title') }}</q-tooltip>
         </q-btn>
@@ -18,7 +21,7 @@
           toggle-color="primary" color="grey-10" text-color="grey-4" class="lang-toggle" :aria-label="t('nav.lang')"
           :options="LOCALES.map(l => ({ label: l.label, value: l.code }))" />
       </q-toolbar>
-      <StatBar v-if="$route.path === '/igra'" class="lt-md q-px-md q-pb-sm" />
+      <StatBar v-if="$route.path === '/igra'" class="hdr-stats q-px-md q-pb-sm" />
     </q-header>
 
     <q-drawer v-model="drawer" overlay bordered :width="290" class="drawer no-print">

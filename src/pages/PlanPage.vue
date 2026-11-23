@@ -12,7 +12,6 @@
               <q-icon :name="s.icon" size="22px" class="text-accent q-mr-sm" />
               <div class="text-subtitle1 text-weight-bold">{{ s.title }}</div>
               <q-space />
-              <span class="page-ref no-print">{{ t('plan.page', { p: s.page }) }}</span>
             </div>
             <div class="text-caption text-grey-5 q-mb-md no-print">{{ s.hint }}</div>
             <div class="column q-gutter-sm">

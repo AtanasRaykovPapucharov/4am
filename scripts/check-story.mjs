@@ -13,7 +13,7 @@ const links=id=>{const n=NODES[id],o=[];if(n.next)o.push(n.next);if(n.type==='pa
 const seen=new Set(['end_dead','pack']);const q=[START,'pack']
 while(q.length){const id=q.shift();if(seen.has(id)&&id!=='pack')continue;seen.add(id);if(!NODES[id]){err.push('missing '+id);continue};links(id).forEach(x=>{if(!seen.has(x))q.push(x)})}
 Object.keys(NODES).filter(k=>!seen.has(k)).forEach(k=>err.push('unreachable '+k))
-const flagsKnown=new Set([...PREP.map(p=>p.id),...ITEMS.map(i=>i.id),'split','group','drill','rifle','helped','minewarn','kind','exposed','heavy','mila_hurt','s_spring','s_summer','s_autumn','s_winter'])
+const flagsKnown=new Set([...PREP.map(p=>p.id),...ITEMS.map(i=>i.id),'split','group','drill','rifle','helped','minewarn','kind','exposed','heavy','mila_hurt','s_spring','s_summer','s_autumn','s_winter','hard'])
 const used=new Set()
 for(const[L,T]of[['bg',bg],['en',en]]){
  for(const[id,n]of Object.entries(NODES)){

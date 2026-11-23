@@ -85,6 +85,7 @@ export default {
       sa: 'It is autumn. The first cold rains, early dark evenings.',
       sw: 'It is winter. Snow on the windowsill, the radiators hum, and it gets dark at five.'
     },
+    prep: { bh: 'Time and money are enough for only three things. Choose exactly three. Each will change your path later.' },
     pack: {
       t: 'The Bag',
       a: 'Nera tips the shopping out on the living-room floor. Piles of things, each one "might come in handy". You lift the empty backpack: it weighs a kilo and a half on its own.',

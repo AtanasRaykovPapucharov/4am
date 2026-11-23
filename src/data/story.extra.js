@@ -204,6 +204,8 @@ export const MISTAKES = {
 export function patchNodes (NODES) {
   const n = NODES
   // сезонни абзаци в началото
+  // трудна игра: три неща вместо пет
+  n.prep.text = ['a', ['b', '!hard'], ['bh', 'hard']]
   n.start.text.splice(2, 0, ['sp', 's_spring'], ['ss', 's_summer'], ['sa', 's_autumn'], ['sw', 's_winter'])
   // събиране на багаж от нулата: малко неща, ако успееш
   n.alarm.choices[1].roll.okAdd = ['i_docs', 'i_water']

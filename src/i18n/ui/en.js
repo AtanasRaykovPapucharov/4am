@@ -26,7 +26,7 @@ export default {
     start: 'Start', cont: 'Continue', newGame: 'New game',
     f1t: 'Dice', f1x: 'Two six-sided dice plus bonuses from your preparation decide the risky moments.',
     f2t: 'Map', f2x: 'Follow your route from Tarven through Ostel and the forest to Tirna.',
-    f3t: 'Lessons', f3x: '{n} pieces of advice from the book, woven into the story, with page numbers from the original.',
+    f3t: 'Lessons', f3x: '{n} pieces of advice from the handbook, woven into the story.',
     f4t: 'Your plan', f4x: 'The last page is yours: code word, route, meeting point, contacts.',
     how: 'How to play',
     h1: 'Read and choose. Some choices require preparation you made in peacetime.',
@@ -58,7 +58,7 @@ export default {
   },
   handbook: {
     kicker: 'Handbook', title: 'Collected advice',
-    intro: 'Every piece of advice you meet in the story unlocks here, with its page number in the book. Unlocked: {n} of {total}.',
+    intro: 'Every piece of advice you meet in the story unlocks here. Unlocked: {n} of {total}.',
     search: 'Search the advice', locked: 'Locked', foundIn: 'You will find it in "{ch}".',
     toGame: 'Back to the game', toPlan: 'Your plan'
   },
@@ -84,7 +84,7 @@ export default {
   },
   check: {
     kicker: 'Checklist', title: 'Are you ready?',
-    intro: 'Based on the lists at the end of the book (pp. 188-191). Ticks are saved in this browser. Review the go-bag 2-4 times a year and change the clothes with the season.'
+    intro: 'Based on the lists at the end of the book. Ticks are saved in this browser. Review the go-bag 2-4 times a year and change the clothes with the season.'
   },
   profile: {
     kicker: 'Profile', name: 'Your name', namePh: 'What should we call you?', since: 'Player since {d}',
@@ -128,7 +128,7 @@ export default {
   recap: {
     title: 'Debrief', intro: 'What cost you dearly, and what the book says.',
     mistakes: 'Decisions the book advises against', choice: 'You chose: "{c}"',
-    book: 'The book, p. {p}', failed: 'Failed rolls and attempts', missing: 'Preparation you lacked',
+    failed: 'Failed rolls and attempts', missing: 'Preparation you lacked',
     none: 'Not a single decision against the book\'s advice. Excellent.', good: 'Successful rolls and attempts: {n}',
     gameTq: 'The tourniquet', gameCamp: 'The camp plan'
   },

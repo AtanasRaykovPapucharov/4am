@@ -13,7 +13,7 @@ function fresh () {
   const season = SEASONS[Math.floor(Math.random() * SEASONS.length)]
   const hard = !!settings.hard
   return {
-    hard, node: START, stats: { ...START_STATS, sup: START_STATS.sup - (hard ? 1 : 0) }, flags: [season], tips: [], history: [START], rolls: 0, rollsOk: 0,
+    hard, node: START, stats: { ...START_STATS, sup: START_STATS.sup - (hard ? 1 : 0) }, flags: hard ? [season, 'hard'] : [season], tips: [], history: [START], rolls: 0, rollsOk: 0,
     endings: [], recorded: false, runStart: Date.now(), log: [], seenEv: [], after: null, progress: 0, season
   }
 }

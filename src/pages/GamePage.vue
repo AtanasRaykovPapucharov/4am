@@ -45,7 +45,6 @@
                   <div>
                     <div class="text-weight-bold">{{ story.prep[p.id][0] }}</div>
                     <div class="text-caption text-grey-5 q-mt-xs">{{ story.prep[p.id][1] }}</div>
-                    <div class="page-ref q-mt-xs">{{ t('game.page', { p: p.page }) }}</div>
                   </div>
                   <q-space />
                   <q-icon :name="picked.includes(p.id) ? 'check_circle' : 'radio_button_unchecked'" :color="picked.includes(p.id) ? 'positive' : 'grey-7'" size="22px" />

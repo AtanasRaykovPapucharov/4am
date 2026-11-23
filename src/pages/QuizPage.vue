@@ -31,7 +31,7 @@
         </div>
         <q-card v-if="answered" flat class="tip-card q-mt-lg">
           <q-card-section>
-            <div class="tip-kicker">{{ picked === cur.c ? t('quiz.right') : t('quiz.wrong') }} · {{ t('quiz.page', { p: TIPS[cur.tip] }) }}</div>
+            <div class="tip-kicker">{{ picked === cur.c ? t('quiz.right') : t('quiz.wrong') }}</div>
             <div class="text-weight-bold q-mt-xs">{{ story.tips[cur.tip][0] }}</div>
             <div class="tip-text q-mt-xs">{{ story.tips[cur.tip][1] }}</div>
           </q-card-section>

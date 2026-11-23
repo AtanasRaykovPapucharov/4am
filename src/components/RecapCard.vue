@@ -11,7 +11,7 @@
         <div class="recap-choice">{{ t('recap.choice', { c: choiceLabel(m.node, m.i) }) }}</div>
         <div class="recap-book">
           <q-icon name="menu_book" size="16px" class="q-mr-xs text-accent" />
-          <b>{{ story.tips[m.tip][0] }}</b> · {{ t('recap.book', { p: TIPS[m.tip] }) }}
+          <b>{{ story.tips[m.tip][0] }}</b>
           <div class="q-mt-xs">{{ story.tips[m.tip][1] }}</div>
         </div>
       </div>
@@ -31,7 +31,7 @@
       <div class="recap-h q-mt-md">{{ t('recap.missing') }}</div>
       <div class="row q-gutter-sm">
         <q-chip v-for="p in r.missing" :key="p" outline color="accent" :icon="prepIcon(p)">
-          {{ story.prep[p][0] }} · {{ t('game.page', { p: prepPage(p) }) }}
+          {{ story.prep[p][0] }}
         </q-chip>
       </div>
     </template>
