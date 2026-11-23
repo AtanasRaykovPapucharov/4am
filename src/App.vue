@@ -1,34 +1,41 @@
 <template>
   <q-layout view="hHh lpR fFf" class="app-bg">
     <q-header class="app-header no-print">
-      <q-toolbar>
+      <q-toolbar ref="tbRef" :class="{ 'stats-inline': statsInline }">
         <q-btn flat round dense icon="menu" :aria-label="t('nav.menu')" @click="drawer = !drawer" />
         <q-toolbar-title class="brand" @click="$router.push('/')">
-          <img :src="logo" alt="04:03" class="brand-logo" /> <span class="gt-sm">{{ t('brand') }}</span>
+          <span ref="leftRef" class="brand-inner"><img :src="logo" alt="04:03" class="brand-logo" /> <span class="gt-sm">{{ t('brand') }}</span></span>
         </q-toolbar-title>
+        <q-space v-if="statsInline" />
         <div class="hdr-play">
-          <q-btn unelevated no-caps dense color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
+          <q-btn ref="playRef" unelevated no-caps dense color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
             class="play-btn" :class="{ active: $route.path === '/igra' }" :aria-label="t('nav.play')" />
+          <StatBar v-if="isGame && statsInline" class="q-ml-lg" />
         </div>
-        <div class="row no-wrap items-center q-mr-xs vol gt-xs">
-          <q-btn round flat dense :icon="volIcon" :aria-label="settings.muted ? t('extra.unmute') : t('extra.mute')" :aria-pressed="settings.muted" @click="toggleMute">
-            <q-tooltip>{{ settings.muted ? t('extra.unmute') : t('extra.mute') }}</q-tooltip>
+        <q-space v-if="statsInline" />
+        <div ref="rightRef" class="row no-wrap items-center hdr-right">
+          <div class="row no-wrap items-center q-mr-xs vol gt-xs">
+            <q-btn round flat dense :icon="volIcon" :aria-label="settings.muted ? t('extra.unmute') : t('extra.mute')" :aria-pressed="settings.muted" @click="toggleMute">
+              <q-tooltip>{{ settings.muted ? t('extra.unmute') : t('extra.mute') }}</q-tooltip>
+            </q-btn>
+            <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" dense color="grey-5" track-color="grey-9" thumb-size="12px"
+              class="vol-slider gt-sm" :aria-label="t('settings.volume')" @update:model-value="v => { if (v > 0 && settings.muted) settings.muted = false }" @change="sfx.click()" />
+          </div>
+          <q-btn round flat dense icon="tune" class="q-mr-xs" :aria-label="t('settings.title')" @click="settingsOpen = true">
+            <q-tooltip>{{ t('settings.title') }}</q-tooltip>
           </q-btn>
-          <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" dense color="grey-5" track-color="grey-9" thumb-size="12px"
-            class="vol-slider gt-sm" :aria-label="t('settings.volume')" @update:model-value="v => { if (v > 0 && settings.muted) settings.muted = false }" @change="sfx.click()" />
+          <q-btn round flat dense to="/profil" class="q-mr-sm" :aria-label="t('nav.profile')">
+            <div class="avatar-sm" :style="{ background: av.color }"><q-icon :name="av.icon" size="18px" color="white" /></div>
+            <q-tooltip>{{ profile.name || t('nav.profile') }}</q-tooltip>
+          </q-btn>
+          <q-btn-toggle :model-value="locale" @update:model-value="setLocale" dense unelevated no-caps
+            toggle-color="primary" color="grey-10" text-color="grey-4" class="lang-toggle" :aria-label="t('nav.lang')"
+            :options="LOCALES.map(l => ({ label: l.label, value: l.code }))" />
         </div>
-        <q-btn round flat dense icon="tune" class="q-mr-xs" :aria-label="t('settings.title')" @click="settingsOpen = true">
-          <q-tooltip>{{ t('settings.title') }}</q-tooltip>
-        </q-btn>
-        <q-btn round flat dense to="/profil" class="q-mr-sm" :aria-label="t('nav.profile')">
-          <div class="avatar-sm" :style="{ background: av.color }"><q-icon :name="av.icon" size="18px" color="white" /></div>
-          <q-tooltip>{{ profile.name || t('nav.profile') }}</q-tooltip>
-        </q-btn>
-        <q-btn-toggle :model-value="locale" @update:model-value="setLocale" dense unelevated no-caps
-          toggle-color="primary" color="grey-10" text-color="grey-4" class="lang-toggle" :aria-label="t('nav.lang')"
-          :options="LOCALES.map(l => ({ label: l.label, value: l.code }))" />
       </q-toolbar>
-      <StatBar v-if="$route.path === '/igra'" class="hdr-stats q-px-md q-pb-sm" />
+      <StatBar v-if="isGame && !statsInline" class="hdr-stats q-px-md q-pb-sm" />
+      <!-- скрита мярка за широчината на показателите -->
+      <div class="stat-probe" aria-hidden="true"><StatBar ref="probeRef" /></div>
     </q-header>
 
     <q-drawer v-model="drawer" overlay bordered :width="290" class="drawer no-print">
@@ -68,7 +75,8 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import StatBar from './components/StatBar.vue'
 import SettingsDialog from './components/SettingsDialog.vue'
@@ -82,6 +90,26 @@ import { useQuasar } from 'quasar'
 const { t, locale } = useI18n()
 const drawer = ref(false)
 const settingsOpen = ref(false)
+// показателите на един ред с „Играй“, ако се събират; иначе на втори ред
+const route = useRoute()
+const isGame = computed(() => route.path === '/igra')
+const tbRef = ref(null), leftRef = ref(null), rightRef = ref(null), playRef = ref(null), probeRef = ref(null)
+const statsInline = ref(false)
+const el = r => (r && r.value && (r.value.$el || r.value)) || null
+function measure () {
+  const tb = el(tbRef), left = el(leftRef), right = el(rightRef), play = el(playRef), probe = el(probeRef)
+  if (!isGame.value || !tb || !left || !right || !play || !probe) { statsInline.value = false; return }
+  const free = tb.clientWidth - 24 - 40 - left.offsetWidth - right.offsetWidth - 64
+  statsInline.value = free >= play.offsetWidth + 24 + probe.scrollWidth
+}
+let ro = null
+onMounted(() => {
+  nextTick(measure)
+  try { ro = new ResizeObserver(() => measure()); ro.observe(el(tbRef)) } catch (e) { window.addEventListener('resize', measure) }
+})
+onBeforeUnmount(() => { try { ro && ro.disconnect() } catch (e) {} window.removeEventListener('resize', measure) })
+watch(() => route.path, () => nextTick(measure))
+watch(() => locale.value, () => nextTick(measure))
 const volIcon = computed(() => settings.muted || settings.volume === 0 ? 'volume_off' : settings.volume < 0.4 ? 'volume_down' : 'volume_up')
 function toggleMute () {
   settings.muted = !settings.muted

@@ -289,3 +289,11 @@ body.hc { --sb-thumb: rgba(255, 255, 255, .45); --sb-thumb-hover: rgba(255, 255,
 /* звук в горната лента */
 .vol-slider { width: 84px; margin: 0 6px 0 2px; }
 .vol .q-slider__track { height: 3px; }
+
+/* показателите на един ред с „Играй“ */
+.stats-inline .hdr-play { position: static; transform: none; display: flex; align-items: center; margin-left: 16px; }
+.stat-probe { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; }
+.stat-probe .statbar { width: max-content; }
+.brand-inner { display: inline-flex; align-items: center; gap: 10px; }
+.stats-inline .brand { flex: 0 0 auto; }
+.stats-inline .hdr-play { margin: 0 16px; }
