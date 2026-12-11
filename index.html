@@ -2,6 +2,18 @@
 <html lang="bg">
   <head>
     <meta charset="UTF-8" />
+    <!-- Game Book Hub: remove ?gbh_api=... from the address bar (kept in sessionStorage 'gbh_api' for cloud progress) -->
+    <script>
+      (function () {
+        try {
+          var u = new URL(location.href), t = u.searchParams.get('gbh_api')
+          if (!t) return
+          sessionStorage.setItem('gbh_api', t)
+          u.searchParams.delete('gbh_api')
+          history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+        } catch (e) {}
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f1113" />
     <meta name="description" content="Книга-игра за оцеляване по време на война: зарове, избори, съвети от наръчника и твой собствен семеен план." />
