@@ -43,8 +43,10 @@ function getCookie(request, name) {
 }
 
 function isPageRequest(request) {
-  const accept = request.headers.get('accept') || ''
-  return request.method === 'GET' && accept.includes('text/html')
+  if (request.method !== 'GET') return false
+  const h = request.headers
+  // навигация на браузъра – по Accept или по Sec-Fetch-* (някои проксита/браузъри не пращат text/html)
+  return (h.get('accept') || '').includes('text/html') || h.get('sec-fetch-dest') === 'document' || h.get('sec-fetch-mode') === 'navigate'
 }
 
 /** адрес от env: без https:// → добавяме го; без / накрая; невалиден → '' (и ред в Logs) */
@@ -160,5 +162,14 @@ async function guard(request) {
     if (back && back !== '/') target.searchParams.set('path', back)
     return Response.redirect(target.toString(), 302)
   }
-  return new Response('Unauthorized', { status: 401 })
+  // файл/заявка без валидна сесия (не страница) – причината отива в Vercel → Logs
+  const h = request.headers
+  console.warn(
+    `[book-guard] 401 ${url.pathname}${url.search ? ' (with query)' : ''} – ${cookie ? 'session cookie invalid/expired (BOOK_TOKEN_SECRET changed?)' : 'no session cookie'}` +
+      ` | accept="${h.get('accept') || ''}" dest="${h.get('sec-fetch-dest') || ''}" mode="${h.get('sec-fetch-mode') || ''}"`
+  )
+  return new Response(`Unauthorized – open the book from ${hub}/play/${slug}`, {
+    status: 401,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+  })
 }
