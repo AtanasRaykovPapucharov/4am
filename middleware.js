@@ -6,11 +6,11 @@
 //
 // Env променливи във Vercel проекта на книгата:
 //   BOOK_SLUG          – slug-ът от таблицата books (напр. scischool)
-//   HUB_URL            – адресът на хъба, напр. https://game-book-hub.vercel.app
+//   HUB_URL            – адресът на хъба, напр. https://gamebookhub.com
 //   BOOK_TOKEN_SECRET  – същата стойност като в Supabase secrets
 //   GBH_GUARD_DISABLED – (по желание) "true" за Preview deployments
 //   BOOK_PUBLIC_URL    – (когато книгата се отваря като път на хъба) публичният ѝ адрес,
-//                        напр. https://game-book-hub.vercel.app/theledger – тогава пренасочванията
+//                        напр. https://gamebookhub.com/theledger – тогава пренасочванията
 //                        и бисквитката са под този път, а не на служебния домейн на книгата
 //
 // Как работи:
@@ -22,129 +22,143 @@
 //      абонамента и връща потребителя обратно с нов токен.
 // =====================================================================
 
-import { jwtVerify, SignJWT } from "jose";
-import { next } from "@vercel/functions";
+import { jwtVerify, SignJWT } from 'jose'
+import { next } from '@vercel/functions'
 
 export const config = {
-    // Пускаме иконите/манифеста свободно (нужни за "Add to Home Screen")
-    matcher:
-        "/((?!favicon\\.ico|favicon\\.svg|robots\\.txt|icons/|manifest\\.json|manifest\\.webmanifest|sw\\.js).*)",
-};
+  // Пускаме иконите/манифеста свободно (нужни за "Add to Home Screen")
+  matcher: '/((?!favicon\\.ico|favicon\\.svg|robots\\.txt|icons/|manifest\\.json|manifest\\.webmanifest|sw\\.js).*)'
+}
 
-const COOKIE = "gbh_session";
-const ISSUER = "game-book-hub";
+const COOKIE = 'gbh_session'
+const ISSUER = 'game-book-hub'
 
 function getCookie(request, name) {
-    const header = request.headers.get("cookie") || "";
-    for (const part of header.split(";")) {
-        const [k, ...v] = part.trim().split("=");
-        if (k === name) return decodeURIComponent(v.join("="));
-    }
-    return null;
+  const header = request.headers.get('cookie') || ''
+  for (const part of header.split(';')) {
+    const [k, ...v] = part.trim().split('=')
+    if (k === name) return decodeURIComponent(v.join('='))
+  }
+  return null
 }
 
 function isPageRequest(request) {
-    const accept = request.headers.get("accept") || "";
-    return request.method === "GET" && accept.includes("text/html");
+  const accept = request.headers.get('accept') || ''
+  return request.method === 'GET' && accept.includes('text/html')
+}
+
+/** адрес от env: без https:// → добавяме го; без / накрая; невалиден → '' (и ред в Logs) */
+function envUrl(name) {
+  let v = String(process.env[name] || '').trim().replace(/\/+$/, '')
+  if (!v) return ''
+  if (!/^https?:\/\//i.test(v)) v = `https://${v}`
+  try {
+    return new URL(v).toString().replace(/\/+$/, '')
+  } catch {
+    console.warn(`[book-guard] ${name} is not a valid URL: "${process.env[name]}"`)
+    return ''
+  }
 }
 
 export default async function middleware(request) {
-    if (process.env.GBH_GUARD_DISABLED === "true") return next();
+  try {
+    return await guard(request)
+  } catch (e) {
+    // никога безлично 500 (MIDDLEWARE_INVOCATION_FAILED) – причината е във Vercel → Logs, търси „[book-guard]“
+    console.error('[book-guard] crash:', e)
+    return new Response(`Book guard error: ${e?.message || e}`, { status: 500, headers: { 'Cache-Control': 'no-store' } })
+  }
+}
 
-    const slug = process.env.BOOK_SLUG;
-    const hub = (process.env.HUB_URL || "").replace(/\/+$/, "");
-    const rawSecret = process.env.BOOK_TOKEN_SECRET;
-    if (!slug || !hub || !rawSecret) {
-        return new Response(
-            "Book guard is not configured (BOOK_SLUG / HUB_URL / BOOK_TOKEN_SECRET).",
-            {
-                status: 500,
-            },
-        );
-    }
-    const secret = new TextEncoder().encode(rawSecret);
-    const url = new URL(request.url);
-    // книгата под път на хъба (rewrite): тук пристига вече без префикса (/theledger/x → /x)
-    const pub = (process.env.BOOK_PUBLIC_URL || "").replace(/\/+$/, "");
-    const cookiePath = pub ? new URL(pub).pathname || "/" : "/";
-    const publicUrl = (u) =>
-        pub ? `${pub}${u.pathname}${u.search}` : u.toString();
+async function guard(request) {
+  if (process.env.GBH_GUARD_DISABLED === 'true') return next()
 
-    // 1) Идваме от хъба с краткотраен токен
-    const handoff = url.searchParams.get("gbh_token");
-    if (handoff) {
-        url.searchParams.delete("gbh_token");
-        try {
-            const { payload } = await jwtVerify(handoff, secret, {
-                issuer: ISSUER,
-                audience: slug,
-                algorithms: ["HS256"],
-            });
-            if (payload.typ !== "handoff") throw new Error("wrong token type");
+  const slug = String(process.env.BOOK_SLUG || '').trim()
+  const hub = envUrl('HUB_URL')
+  const rawSecret = process.env.BOOK_TOKEN_SECRET
+  if (!slug || !hub || !rawSecret) {
+    const missing = [!slug && 'BOOK_SLUG', !hub && 'HUB_URL', !rawSecret && 'BOOK_TOKEN_SECRET'].filter(Boolean).join(', ')
+    console.error(`[book-guard] not configured – missing: ${missing}`)
+    return new Response(`Book guard is not configured – missing: ${missing}`, { status: 500, headers: { 'Cache-Control': 'no-store' } })
+  }
+  const secret = new TextEncoder().encode(rawSecret)
+  const url = new URL(request.url)
+  // книгата под път на хъба (rewrite): тук пристига вече без префикса (/theledger/x → /x)
+  const pub = envUrl('BOOK_PUBLIC_URL')
+  const cookiePath = pub ? new URL(pub).pathname || '/' : '/'
+  const publicUrl = (u) => (pub ? `${pub}${u.pathname}${u.search}` : u.toString())
 
-            const now = Math.floor(Date.now() / 1000);
-            const exp = Math.max(now + 60, Number(payload.sx) || now + 3600);
+  // 1) Идваме от хъба с краткотраен токен
+  const handoff = url.searchParams.get('gbh_token')
+  if (handoff) {
+    url.searchParams.delete('gbh_token')
+    try {
+      const { payload } = await jwtVerify(handoff, secret, {
+        issuer: ISSUER,
+        audience: slug,
+        algorithms: ['HS256']
+      })
+      if (payload.typ !== 'handoff') throw new Error('wrong token type')
 
-            const session = await new SignJWT({ typ: "session" })
-                .setProtectedHeader({ alg: "HS256" })
-                .setSubject(String(payload.sub))
-                .setAudience(slug)
-                .setIssuer(ISSUER)
-                .setIssuedAt(now)
-                .setExpirationTime(exp)
-                .sign(secret);
+      const now = Math.floor(Date.now() / 1000)
+      const exp = Math.max(now + 60, Number(payload.sx) || now + 3600)
 
-            return new Response(null, {
-                status: 302,
-                headers: {
-                    Location: publicUrl(url),
-                    // под пътя на книгата – иначе трите книги на един домейн си презаписват бисквитката
-                    "Set-Cookie": `${COOKIE}=${session}; Path=${cookiePath}; Max-Age=${exp - now}; HttpOnly; Secure; SameSite=Lax`,
-                    "Cache-Control": "no-store",
-                },
-            });
-        } catch (e) {
-            // Невалиден/изтекъл токен – обратно в библиотеката (без цикъл).
-            // Причината се вижда във Vercel → проекта на книгата → Logs, търси „[book-guard]“.
-            const code = e?.code || "";
-            const why =
-                code === "ERR_JWS_SIGNATURE_VERIFICATION_FAILED"
-                    ? "secret mismatch – BOOK_TOKEN_SECRET differs from the one in Supabase secrets"
-                    : code === "ERR_JWT_CLAIM_VALIDATION_FAILED" &&
-                        e?.claim === "aud"
-                      ? `wrong BOOK_SLUG – this book is "${slug}", the hub signed the token for another slug`
-                      : code === "ERR_JWT_EXPIRED"
-                        ? "token expired – more than 2 minutes between the hub and the book"
-                        : `${code || e?.name || "error"}: ${e?.message || e}`;
-            console.warn(`[book-guard] gbh_token rejected (${slug}): ${why}`);
-            return Response.redirect(
-                `${hub}/library?error=book_access&book=${encodeURIComponent(slug)}`,
-                302,
-            );
+      const session = await new SignJWT({ typ: 'session' })
+        .setProtectedHeader({ alg: 'HS256' })
+        .setSubject(String(payload.sub))
+        .setAudience(slug)
+        .setIssuer(ISSUER)
+        .setIssuedAt(now)
+        .setExpirationTime(exp)
+        .sign(secret)
+
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: publicUrl(url),
+          // под пътя на книгата – иначе трите книги на един домейн си презаписват бисквитката
+          'Set-Cookie': `${COOKIE}=${session}; Path=${cookiePath}; Max-Age=${exp - now}; HttpOnly; Secure; SameSite=Lax`,
+          'Cache-Control': 'no-store'
         }
+      })
+    } catch (e) {
+      // Невалиден/изтекъл токен – обратно в библиотеката (без цикъл).
+      // Причината се вижда във Vercel → проекта на книгата → Logs, търси „[book-guard]“.
+      const code = e?.code || ''
+      const why =
+        code === 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED'
+          ? 'secret mismatch – BOOK_TOKEN_SECRET differs from the one in Supabase secrets'
+          : code === 'ERR_JWT_CLAIM_VALIDATION_FAILED' && e?.claim === 'aud'
+            ? `wrong BOOK_SLUG – this book is "${slug}", the hub signed the token for another slug`
+            : code === 'ERR_JWT_EXPIRED'
+              ? 'token expired – more than 2 minutes between the hub and the book'
+              : `${code || e?.name || 'error'}: ${e?.message || e}`
+      console.warn(`[book-guard] gbh_token rejected (${slug}): ${why}`)
+      return Response.redirect(`${hub}/library?error=book_access&book=${encodeURIComponent(slug)}`, 302)
     }
+  }
 
-    // 2) Вече има сесия
-    const cookie = getCookie(request, COOKIE);
-    if (cookie) {
-        try {
-            const { payload } = await jwtVerify(cookie, secret, {
-                issuer: ISSUER,
-                audience: slug,
-                algorithms: ["HS256"],
-            });
-            if (payload.typ === "session") return next();
-        } catch {
-            /* изтекла – продължаваме надолу */
-        }
+  // 2) Вече има сесия
+  const cookie = getCookie(request, COOKIE)
+  if (cookie) {
+    try {
+      const { payload } = await jwtVerify(cookie, secret, {
+        issuer: ISSUER,
+        audience: slug,
+        algorithms: ['HS256']
+      })
+      if (payload.typ === 'session') return next()
+    } catch {
+      /* изтекла – продължаваме надолу */
     }
+  }
 
-    // 3) Няма достъп
-    if (isPageRequest(request)) {
-        const back = url.pathname + url.search;
-        const target = new URL(`${hub}/play/${encodeURIComponent(slug)}`);
-        if (back && back !== "/") target.searchParams.set("path", back);
-        return Response.redirect(target.toString(), 302);
-    }
-    return new Response("Unauthorized", { status: 401 });
+  // 3) Няма достъп
+  if (isPageRequest(request)) {
+    const back = url.pathname + url.search
+    const target = new URL(`${hub}/play/${encodeURIComponent(slug)}`)
+    if (back && back !== '/') target.searchParams.set('path', back)
+    return Response.redirect(target.toString(), 302)
+  }
+  return new Response('Unauthorized', { status: 401 })
 }
