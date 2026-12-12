@@ -12,6 +12,10 @@
 //   BOOK_PUBLIC_URL    – (когато книгата се отваря като път на хъба) публичният ѝ адрес,
 //                        напр. https://gamebookhub.com/theledger – тогава пренасочванията
 //                        и бисквитката са под този път, а не на служебния домейн на книгата
+//   SUPABASE_URL       – (по желание) адресът на Supabase проекта, напр. https://xxxx.supabase.co
+//   SUPABASE_ANON_KEY  – (по желание) публичният anon ключ (същият като QCLI_SUPABASE_ANON_KEY на хъба)
+//                        С тези две пазачът пита хъба дали книгата е „без вход“ (Админ → Настройки →
+//                        „Достъп до книгите“) и тогава я пуска свободно. Без тях – винаги иска вход.
 //
 // Как работи:
 //   1. Хъбът праща потребителя към  https://книга/?gbh_token=<JWT, 2 мин>
@@ -59,6 +63,32 @@ function envUrl(name) {
   } catch {
     console.warn(`[book-guard] ${name} is not a valid URL: "${process.env[name]}"`)
     return ''
+  }
+}
+
+// Ниво на достъп от хъба: 'open' (без вход) | 'login' | 'paid'. Кеш 60 с в паметта.
+const GATE_TTL = 60_000
+let gateCache = { at: 0, value: '' }
+async function bookGate(slug) {
+  const base = envUrl('SUPABASE_URL')
+  const key = String(process.env.SUPABASE_ANON_KEY || '').trim()
+  if (!base || !key) return 'login'
+  if (gateCache.value && Date.now() - gateCache.at < GATE_TTL) return gateCache.value
+  try {
+    const r = await fetch(`${base}/rest/v1/rpc/book_gate`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_slug: slug }),
+      signal: AbortSignal.timeout(2500)
+    })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    const v = await r.json()
+    gateCache = { at: Date.now(), value: ['open', 'login', 'paid'].includes(v) ? v : 'login' }
+    return gateCache.value
+  } catch (e) {
+    // при проблем – последното известно, иначе „с вход“ (по-сигурното)
+    console.warn(`[book-guard] book_gate check failed: ${e?.message || e}`)
+    return gateCache.value || 'login'
   }
 }
 
@@ -155,7 +185,10 @@ async function guard(request) {
     }
   }
 
-  // 3) Няма достъп
+  // 3) Книгата е „без вход“ (Админ → Настройки → „Достъп до книгите“) – пускаме свободно
+  if ((await bookGate(slug)) === 'open') return next()
+
+  // 4) Няма достъп
   if (isPageRequest(request)) {
     const back = url.pathname + url.search
     const target = new URL(`${hub}/play/${encodeURIComponent(slug)}`)
