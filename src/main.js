@@ -9,17 +9,45 @@ import '@fontsource/literata/700.css'
 import '@fontsource/oswald/500.css'
 import '@fontsource/oswald/700.css'
 import './app.scss'
-import App from './App.vue'
-import router from './router'
-import { i18n, initLocale } from './i18n'
+import { gbh } from './gbh.js'
 
-createApp(App)
-  .use(Quasar, { plugins: { Notify, Dialog }, lang: quasarLang, config: { dark: true } })
-  .use(i18n)
-  .use(router)
-  .mount('#app')
+// Game Book Hub: когато играта е отворена от хъба (gamebookhub.com) с вход, прогресът ѝ
+// (ключовете chetiri-sutrinta* в localStorage) се пази и в облака и се връща на всяко устройство,
+// а краищата, докъде си стигнал и резултатите се виждат в хъба → Профил → Прогрес.
+// Без вход или при директно отваряне всичко работи както досега – само в браузъра.
+// Играта чете прогреса си още при зареждането на модулите, затова те се зареждат СЛЕД синхронизацията.
+const GBH_API = 'https://cnuswftyjhnbghkxkqup.supabase.co/functions/v1/gbh-api'
 
-initLocale()
+async function start () {
+  try {
+    await gbh.init({ book: '04am', apiUrl: GBH_API })
+    await gbh.syncStorage({ prefix: 'chetiri-sutrinta', exclude: ['chetiri-sutrinta-settings', 'chetiri-sutrinta-lang'] })
+  } catch (e) {
+    // мрежа/хъб недостъпни – играта продължава локално
+    console.warn('[gbh]', e)
+  }
+
+  const [{ default: App }, { default: router }, { i18n, initLocale }] = await Promise.all([
+    import('./App.vue'),
+    import('./router'),
+    import('./i18n')
+  ])
+
+  createApp(App)
+    .use(Quasar, { plugins: { Notify, Dialog }, lang: quasarLang, config: { dark: true } })
+    .use(i18n)
+    .use(router)
+    .mount('#app')
+
+  initLocale()
+
+  // прогрес и резултати към профила в хъба
+  import('./hub.js')
+    .then(({ connectHub }) => connectHub({ gbh }))
+    .catch((e) => console.warn('[gbh]', e))
+}
+
+start()
 
 // Service worker само извън вградени прозорци (в sandbox iframe не е позволен)
 try {
