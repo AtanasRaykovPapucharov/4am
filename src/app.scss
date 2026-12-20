@@ -297,3 +297,18 @@ body.hc { --sb-thumb: rgba(255, 255, 255, .45); --sb-thumb-hover: rgba(255, 255,
 .brand-inner { display: inline-flex; align-items: center; gap: 10px; }
 .stats-inline .brand { flex: 0 0 auto; }
 .stats-inline .hdr-play { margin: 0 16px; }
+
+// Телефон: „Играй“ е в потока между логото и десните бутони (центриран в свободното място),
+// вместо абсолютно в средата на екрана, където се застъпваше с профила и езиците.
+@media (max-width: 599px) {
+  .app-header .brand { flex: 0 0 auto; }
+  .hdr-play { position: static; transform: none; flex: 1 1 auto; display: flex; justify-content: center; min-width: 40px; }
+}
+// много тесни екрани: по-сбити десни бутони
+@media (max-width: 374px) {
+  .hdr-right .q-btn.q-ml-sm { margin-left: 2px; }
+  .hdr-right .q-mr-sm { margin-right: 2px; }
+  .lang-toggle .q-btn { padding-left: 6px; padding-right: 6px; }
+  .app-header .q-toolbar { padding-left: 6px; padding-right: 6px; }
+  .play-btn { animation: none; } // пулсът иначе докосва профила
+}

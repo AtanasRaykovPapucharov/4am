@@ -21,9 +21,6 @@
             <q-slider v-model="settings.volume" :min="0" :max="1" :step="0.05" dense color="grey-5" track-color="grey-9" thumb-size="12px"
               class="vol-slider gt-sm" :aria-label="t('settings.volume')" @update:model-value="v => { if (v > 0 && settings.muted) settings.muted = false }" @change="sfx.click()" />
           </div>
-          <q-btn round flat dense icon="tune" class="q-mr-xs" :aria-label="t('settings.title')" @click="settingsOpen = true">
-            <q-tooltip>{{ t('settings.title') }}</q-tooltip>
-          </q-btn>
           <q-btn round flat dense to="/profil" class="q-mr-sm" :aria-label="t('nav.profile')">
             <div class="avatar-sm" :style="{ background: av.color }"><q-icon :name="av.icon" size="18px" color="white" /></div>
             <q-tooltip>{{ profile.name || t('nav.profile') }}</q-tooltip>
@@ -31,6 +28,10 @@
           <q-btn-toggle :model-value="locale" @update:model-value="setLocale" dense unelevated no-caps
             toggle-color="primary" color="grey-10" text-color="grey-4" class="lang-toggle" :aria-label="t('nav.lang')"
             :options="LOCALES.map(l => ({ label: l.label, value: l.code }))" />
+          <!-- настройките са най-вдясно -->
+          <q-btn round flat dense icon="tune" class="q-ml-sm" :aria-label="t('settings.title')" @click="settingsOpen = true">
+            <q-tooltip>{{ t('settings.title') }}</q-tooltip>
+          </q-btn>
         </div>
       </q-toolbar>
       <StatBar v-if="isGame && !statsInline" class="hdr-stats q-px-md q-pb-sm" />
