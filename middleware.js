@@ -37,8 +37,9 @@ import { jwtVerify, SignJWT } from 'jose'
 import { next } from '@vercel/functions'
 
 export const config = {
-  // Пускаме иконите/манифеста свободно (нужни за "Add to Home Screen")
-  matcher: '/((?!favicon\\.ico|favicon\\.svg|robots\\.txt|icons/|manifest\\.json|manifest\\.webmanifest|sw\\.js).*)'
+  // Пускаме иконите/манифеста свободно (нужни за "Add to Home Screen"; браузърът ги тегли без бисквитки).
+  // workbox-*.js е библиотеката на service worker-а: без нея обновяването му пада, щом сесията изтече.
+  matcher: '/((?!favicon\\.ico|favicon\\.svg|robots\\.txt|icons/|manifest\\.json|manifest\\.webmanifest|site\\.webmanifest|apple-touch-icon\\.png|icon-\\d+\\.png|sw\\.js|workbox-[\\w-]+\\.js).*)'
 }
 
 const COOKIE = 'gbh_session'

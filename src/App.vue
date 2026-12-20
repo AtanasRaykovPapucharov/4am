@@ -8,9 +8,9 @@
         </q-toolbar-title>
         <q-space v-if="statsInline" />
         <div class="hdr-play">
-          <q-btn ref="playRef" unelevated no-caps dense color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
+          <q-btn v-if="!isGame" ref="playRef" unelevated no-caps dense color="primary" icon="play_arrow" :label="$q.screen.gt.xs ? t('nav.play') : undefined" :rounded="$q.screen.gt.xs" :round="!$q.screen.gt.xs" to="/igra"
             class="play-btn" :class="{ active: $route.path === '/igra' }" :aria-label="t('nav.play')" />
-          <StatBar v-if="isGame && statsInline" class="q-ml-lg" />
+          <StatBar v-if="isGame && statsInline" />
         </div>
         <q-space v-if="statsInline" />
         <div ref="rightRef" class="row no-wrap items-center hdr-right">
@@ -97,10 +97,11 @@ const tbRef = ref(null), leftRef = ref(null), rightRef = ref(null), playRef = re
 const statsInline = ref(false)
 const el = r => (r && r.value && (r.value.$el || r.value)) || null
 function measure () {
-  const tb = el(tbRef), left = el(leftRef), right = el(rightRef), play = el(playRef), probe = el(probeRef)
-  if (!isGame.value || !tb || !left || !right || !play || !probe) { statsInline.value = false; return }
+  const tb = el(tbRef), left = el(leftRef), right = el(rightRef), probe = el(probeRef)
+  if (!isGame.value || !tb || !left || !right || !probe) { statsInline.value = false; return }
+  // в играта бутонът „Играй“ е скрит, така че показателите заемат само своето място
   const free = tb.clientWidth - 24 - 40 - left.offsetWidth - right.offsetWidth - 64
-  statsInline.value = free >= play.offsetWidth + 24 + probe.scrollWidth
+  statsInline.value = free >= probe.scrollWidth
 }
 let ro = null
 onMounted(() => {

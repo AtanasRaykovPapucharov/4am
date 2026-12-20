@@ -6,6 +6,8 @@
 // Вика се от src/main.js, след като книгата е тръгнала.
 // =====================================================================
 import { watch } from 'vue'
+import { Notify } from 'quasar'
+import { i18n } from './i18n'
 import { state, node, chapterName } from './data/game'
 import { profile } from './data/profile'
 import storyBg from './i18n/story/bg.js'
@@ -57,6 +59,24 @@ export function connectHub ({ gbh }) {
   const all = () => [...new Set([...(state.endings || []), ...(profile.runs || []).map((r) => r.ending)])].filter(Boolean)
   watch(() => all().join(','), () => all().forEach((id) => endingOnce(gbh, id)), { immediate: true })
 
+  // стигнатите глави (всяка по веднъж за сесията; SDK-то ги праща само при връзка с хъба)
+  const chaptersSent = new Set()
+  watch(
+    () => node.value?.ch,
+    (ch) => {
+      if (!ch || chaptersSent.has(ch)) return
+      chaptersSent.add(ch)
+      safe(() => gbh.chapter(ch))
+    },
+    { immediate: true }
+  )
+
+  // отговорите от теста (QuizPage пуска събитие chetiri:task)
+  window.addEventListener('chetiri:task', (e) => {
+    const d = e.detail || {}
+    if (d.ref) safe(() => gbh.task(d.ref, d.correct))
+  })
+
   // игра, стигнала до край → завършена
   watch(
     () => state.recorded,
@@ -64,4 +84,24 @@ export function connectHub ({ gbh }) {
       if (now && !before) safe(() => gbh.complete())
     }
   )
+
+  // на друго устройство има по-нов запис → предлагаме да се зареди (иначе следващото пазене тук го презаписва)
+  let asked = false
+  gbh.on('change', (e) => {
+    if (e.reason !== 'remote-newer' || e.slot !== 'storage' || asked) return
+    asked = true
+    const t = i18n.global.t
+    safe(() =>
+      Notify.create({
+        message: t('hub.newer'),
+        timeout: 0,
+        color: 'grey-9',
+        position: 'bottom',
+        actions: [
+          { label: t('hub.reload'), color: 'amber', handler: () => location.reload() },
+          { label: t('hub.later'), color: 'grey-5', handler: () => {} }
+        ]
+      })
+    )
+  })
 }

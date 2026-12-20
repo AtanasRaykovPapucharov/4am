@@ -68,13 +68,20 @@ const answered = computed(() => picked.value !== null)
 const cur = computed(() => {
   const k = order.value[idx.value]
   const q = story.value.quiz[k]
+  if (!q) return { q: '', a: [], tip: '', c: -1 }
   return { q: q[0], a: q[1], tip: q[2], c: QUIZ[k].c }
 })
 function reset () {
   const all = QUIZ.map((_, i) => i).sort(() => Math.random() - 0.5)
   order.value = all.slice(0, N); idx.value = 0; picked.value = null; ok.value = 0
 }
-function answer (i) { if (answered.value) return; picked.value = i; if (i === cur.value.c) ok.value++ }
+function answer (i) {
+  if (answered.value) return
+  picked.value = i
+  if (i === cur.value.c) ok.value++
+  // за отчета в Game Book Hub (src/hub.js); без хъба събитието просто няма слушател
+  try { window.dispatchEvent(new CustomEvent('chetiri:task', { detail: { ref: 'q-' + QUIZ[order.value[idx.value]].tip, correct: i === cur.value.c } })) } catch (e) {}
+}
 function next () {
   idx.value++; picked.value = null
   if (idx.value >= N) {
@@ -88,6 +95,8 @@ function onKey (e) {
   if (!answered.value && n >= 1 && n <= 3) answer(n - 1)
   else if (answered.value && e.key === 'Enter') next()
 }
-onMounted(() => { reset(); window.addEventListener('keydown', onKey) })
+// въпросите се нареждат още преди първото рисуване (иначе първият рендер чете празен списък)
+reset()
+onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>

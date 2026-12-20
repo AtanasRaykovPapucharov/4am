@@ -27,12 +27,21 @@
         <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
         <link rel="manifest" href="./site.webmanifest" />
         <script src="https://gamebookhub.com/embed/hub-link.js" defer></script>
-        <title>Четири сутринта – Книга-игра за оцеляване | Game Book Hub</title>
+        <!-- тъмен фон и знак „04:03“ още преди да се заредят стиловете (без бял проблясък) -->
+        <style>
+            html,body{margin:0;background:#0f1113}
+            #app:empty::before{content:"04:03";position:fixed;inset:0;display:grid;place-items:center;
+                font:700 44px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.06em;color:#c8402a;
+                animation:boot 1.4s ease-in-out infinite alternate}
+            @keyframes boot{from{opacity:.35}to{opacity:1}}
+            @media (prefers-reduced-motion:reduce){#app:empty::before{animation:none}}
+        </style>
+        <title>Четири сутринта, книга-игра за оцеляване | Game Book Hub</title>
       <!-- gbh-seo -->
       <link rel="canonical" href="https://gamebookhub.com/04am/">
       <meta property="og:type" content="book">
       <meta property="og:site_name" content="Game Book Hub">
-      <meta property="og:title" content="Четири сутринта – Книга-игра за оцеляване">
+      <meta property="og:title" content="Четири сутринта, книга-игра за оцеляване">
       <meta property="og:description" content="Оцеляване по време на война: зарове, избори, съвети от наръчника и твой собствен семеен план.">
       <meta property="og:url" content="https://gamebookhub.com/04am/">
       <meta property="og:image" content="https://gamebookhub.com/og/04am.jpg?v=3">
@@ -41,7 +50,7 @@
       <meta property="og:image:alt" content="Четири сутринта">
       <meta property="og:locale" content="bg_BG">
       <meta name="twitter:card" content="summary_large_image">
-      <meta name="twitter:title" content="Четири сутринта – Книга-игра за оцеляване">
+      <meta name="twitter:title" content="Четири сутринта, книга-игра за оцеляване">
       <meta name="twitter:description" content="Оцеляване по време на война: зарове, избори, съвети от наръчника и твой собствен семеен план.">
       <meta name="twitter:image" content="https://gamebookhub.com/og/04am.jpg?v=3">
       <!-- /gbh-seo -->

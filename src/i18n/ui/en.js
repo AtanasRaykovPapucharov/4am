@@ -178,5 +178,6 @@ export default {
     hard: 'Hard mode', hardHint: 'For a new game: only 3 preparations, fewer supplies and -1 on every roll.',
     share: 'Share result', copied: 'Result copied.', achNew: 'New achievement: {a}',
     shareText: 'Four in the Morning: "{e}". Lessons: {tips}/{total}, bad decisions: {m}, season: {s}{h}.'
-  }
+  },
+  hub: { newer: 'A newer save of this game exists on another device.', reload: 'Load it', later: 'Later' }
 }
